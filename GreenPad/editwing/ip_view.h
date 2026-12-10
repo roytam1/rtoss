@@ -79,19 +79,7 @@ public:
 			if(ch == 0xFFFF)
 				ch = 0xFFFD;
 			if( widthTable_[ ch ] == -1 )
-#ifdef WIN32S
-				if(ch > 0x100)
-				{
-					::GetCharWidthA( cdc_, 'x', 'x', widthTable_+ch );
-					widthTable_[ ch ] *= 2;
-				}
-				else
-				{
-					::GetCharWidthA( cdc_, ch, ch, widthTable_+ch );
-				}
-#else
-				::GetCharWidthW( cdc_, ch, ch, widthTable_+ch );
-#endif
+				widthTable_[ ch ] = CharWidth( ch );
 			return widthTable_[ ch ];
 		}
 	int W( const unicode* pch ) const // 1.08 サロゲートペア回避
@@ -106,35 +94,8 @@ public:
 					SIZE sz;
 					if( ::GetTextExtentPoint32W( cdc_, pch, 2, &sz ) )
 						return sz.cx;
-					int w = 0;
-#ifdef WIN32S
-					if(ch > 0x100)
-					{
-						::GetCharWidthA( cdc_, 'x', 'x', &w );
-						w *= 2;
-					}
-					else
-					{
-						::GetCharWidthA( cdc_, ch, ch, &w );
-					}
-#else
-					::GetCharWidthW( cdc_, ch, ch, &w );
-#endif
-					return w;
 				}
-#ifdef WIN32S
-				if(ch > 0x100)
-				{
-					::GetCharWidthA( cdc_, 'x', 'x', widthTable_+ch );
-					widthTable_[ ch ] *= 2;
-				}
-				else
-				{
-					::GetCharWidthA( cdc_, ch, ch, widthTable_+ch );
-				}
-#else
-				::GetCharWidthW( cdc_, ch, ch, widthTable_+ch );
-#endif
+				widthTable_[ ch ] = CharWidth( ch );
 			}
 			return widthTable_[ ch ];
 		}
@@ -166,6 +127,9 @@ private:
 	HBRUSH oldbrush_;  //
 	int          height_;
 	int*         widthTable_;
+	int*         dx_;      // scratch advances for StringOut
+	int          dxCap_;   // allocated entries in dx_
+	bool         useDx_;   // lpDx is per byte under Win9x DBCS
 	int          figWidth_;
 	LOGFONT      logfont_;
 	COLORREF     colorTable_[7];
@@ -173,6 +137,7 @@ private:
 
 private:
 
+	int CharWidth( unicode ch ) const;
 	Painter( HWND hwnd, const VConfig& vc );
 	HWND getWHND() { return hwnd_; }
 	friend class Canvas;
