@@ -237,6 +237,9 @@ Painter::Painter( HWND hwnd, const VConfig& vc )
 	, pen_       ( ::CreatePen( PS_SOLID, 0, vc.color[CTL] ) )
 	, brush_     ( ::CreateSolidBrush( vc.color[BG] ) )
 	, widthTable_( new int[65536] )
+	, dx_        ( NULL )
+	, dxCap_     ( 0 )
+	, useDx_     ( app().isNT() || !::GetSystemMetrics(SM_DBCSENABLED) )
 {
 	// Release the DC that was captured just to make cdc_.
 	::ReleaseDC( NULL, dc_ ); dc_ = NULL;
@@ -263,7 +266,8 @@ Painter::Painter( HWND hwnd, const VConfig& vc )
 #ifdef WIN32S
 	::GetCharWidthA( cdc_, ' ', '~', widthTable_+' ' );
 #else
-	::GetCharWidthW( cdc_, L' ', L'~', widthTable_+L' ' );
+	for( unicode ch=L' '; ch<=L'~'; ++ch )
+		widthTable_[ ch ] = CharWidth( ch );
 #endif
 	widthTable_[L'\t'] = NZero(W() * Max(1,vc.tabstep));
 	// ‰ºˆÊƒTƒƒQ[ƒg‚Í•¶Žš•ƒ[ƒ
@@ -319,7 +323,38 @@ Painter::~Painter()
 	::DeleteObject( font_ );
 	::DeleteObject( pen_ );
 	::DeleteObject( brush_ );
+	delete [] dx_;
 	delete [] widthTable_;
+}
+
+// Width of one character, as TextOut() really advances it.
+// GetCharWidthW() can report a different value (e.g. control codes in
+// a DBCS font).  The width table must match the drawn run, otherwise
+// runs drawn per character (fills, highlight, caret) drift away from
+// runs drawn as a string.
+int Painter::CharWidth( unicode ch ) const
+{
+#ifdef WIN32S
+	int w = -1;
+	if(ch > 0x100)
+	{
+		::GetCharWidthA( cdc_, 'x', 'x', &w );
+		w *= 2;
+	}
+	else
+	{
+		::GetCharWidthA( cdc_, ch, ch, &w );
+	}
+	return (w == -1 ? 0 : w);
+#else
+	SIZE sz;
+	if( ::GetTextExtentPoint32W( cdc_, &ch, 1, &sz ) )
+		return sz.cx;
+	int w = -1;
+	if( ::GetCharWidthW( cdc_, ch, ch, &w ) )
+		return w;
+	return 0;
+#endif
 }
 
 inline void Painter::CharOut( unicode ch, int x, int y )
@@ -363,6 +398,33 @@ inline void Painter::StringOut
 	if (psText != psTXT1K)
 		delete []psText;
 #else
+	// Draw the run in one call, but pass the width table's advances
+	// so GDI does not use its own.  Those can differ (control codes,
+	// glyphs missing from the font), which made a run drawn as one
+	// string drift away from runs drawn per character.
+	if( len > 0 )
+	{
+		bool surrogate = false;
+		for( int i=0; i<len; ++i )
+			if( isHighSurrogate(str[i]) )
+				{ surrogate = true; break; }
+		if( !surrogate && useDx_ )
+		{
+			if( dxCap_ < len )
+			{
+				delete [] dx_;
+				dx_ = new int[len];
+				dxCap_ = dx_ ? len : 0;
+			}
+			if( dx_ )
+			{
+				for( int i=0; i<len; ++i )
+					dx_[i] = W( str+i );
+				::ExtTextOutW( dc_, x, y, 0, NULL, str, len, dx_ );
+				return;
+			}
+		}
+	}
 	// If unicode text is not 2bytes-aligned then TextOutW can randomly fail
 	// To avoid this we must be careful in the Line class...
 	::TextOutW( dc_, x, y, str, len );
