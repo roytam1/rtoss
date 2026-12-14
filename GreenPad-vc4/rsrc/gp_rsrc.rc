@@ -122,6 +122,14 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "ì˙éûÇÃë}ì¸(&T)\tF5",          ID_CMD_DATETIME
         MENUITEM SEPARATOR
+        POPUP "Unic&ode NF"
+        BEGIN
+            MENUITEM "NF&C (composed)",                  ID_CMD_UNINORMC
+            MENUITEM "NF&D (decomposed)",                ID_CMD_UNINORMD
+            MENUITEM "NF&KC (compatibility composed)",   ID_CMD_UNINORMKC
+            MENUITEM "&NFKD (compatibility decomposed)", ID_CMD_UNINORMKD
+        END
+        MENUITEM SEPARATOR
         MENUITEM "çƒïœä∑(&V)",              ID_CMD_RECONV
         MENUITEM "IME On/Off(&I)",          ID_CMD_TOGGLEIME
     END
@@ -524,6 +532,14 @@ BEGIN
         MENUITEM "Select &All\tCtrl+A",         ID_CMD_SELECTALL
         MENUITEM SEPARATOR
         MENUITEM "Insert Date&&&Time\tF5",      ID_CMD_DATETIME
+        MENUITEM SEPARATOR
+        POPUP "Unic&ode NF"
+        BEGIN
+            MENUITEM "NF&C (composed)",                  ID_CMD_UNINORMC
+            MENUITEM "NF&D (decomposed)",                ID_CMD_UNINORMD
+            MENUITEM "NF&KC (compatibility composed)",   ID_CMD_UNINORMKC
+            MENUITEM "&NFKD (compatibility decomposed)", ID_CMD_UNINORMKD
+        END
         MENUITEM SEPARATOR
         MENUITEM "Recon&version",               ID_CMD_RECONV
         MENUITEM "&IME On/Off",                 ID_CMD_TOGGLEIME

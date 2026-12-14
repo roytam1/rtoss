@@ -263,6 +263,10 @@ bool GreenPadWnd::on_command( UINT id, HWND ctrl )
 	case ID_CMD_SELECTALL:  edit_.getCursor().Home(true,false);
 	                        edit_.getCursor().End(true,true);   break;
 	case ID_CMD_DATETIME:   on_datetime();                      break;
+	case ID_CMD_UNINORMC:   edit_.getCursor().NormalizeSelection( GmbxwcNFC );  break;
+	case ID_CMD_UNINORMD:   edit_.getCursor().NormalizeSelection( GmbxwcNFD );  break;
+	case ID_CMD_UNINORMKC:  edit_.getCursor().NormalizeSelection( GmbxwcNFKC ); break;
+	case ID_CMD_UNINORMKD:  edit_.getCursor().NormalizeSelection( GmbxwcNFKD ); break;
 	case ID_CMD_RECONV:     on_reconv();                        break;
 	case ID_CMD_TOGGLEIME:  on_toggleime();                     break;
 
@@ -515,12 +519,20 @@ void GreenPadWnd::on_initmenu( HMENU menu, bool editmenu_only )
 	if(app().isWin3later())
 	{
 		MENUITEMINFO mi = { sizeof(MENUITEMINFO), MIIM_STATE };
+		const bool normable =
+			edit_.getCursor().isSelected() && GmbxwcCanNormalize();
 
 		mi.fState =
 			(edit_.getCursor().isSelected() ? MFS_ENABLED : MFS_DISABLED);
 		::SetMenuItemInfo( menu, ID_CMD_CUT, FALSE, &mi );
 		::SetMenuItemInfo( menu, ID_CMD_COPY, FALSE, &mi );
 		::SetMenuItemInfo( menu, ID_CMD_DELETE, FALSE, &mi );
+
+		mi.fState = (normable ? MFS_ENABLED : MFS_DISABLED);
+		::SetMenuItemInfo( menu, ID_CMD_UNINORMC, FALSE, &mi );
+		::SetMenuItemInfo( menu, ID_CMD_UNINORMD, FALSE, &mi );
+		::SetMenuItemInfo( menu, ID_CMD_UNINORMKC, FALSE, &mi );
+		::SetMenuItemInfo( menu, ID_CMD_UNINORMKD, FALSE, &mi );
 
 		mi.fState =
 			(edit_.getDoc().isUndoAble() ? MFS_ENABLED : MFS_DISABLED);
@@ -563,9 +575,15 @@ void GreenPadWnd::on_initmenu( HMENU menu, bool editmenu_only )
 	else
 #endif
 	{
+		const bool normable =
+			edit_.getCursor().isSelected() && GmbxwcCanNormalize();
 		::EnableMenuItem( menu, ID_CMD_CUT, MF_BYCOMMAND|(edit_.getCursor().isSelected() ? MF_ENABLED : MF_GRAYED) );
 		::EnableMenuItem( menu, ID_CMD_COPY, MF_BYCOMMAND|(edit_.getCursor().isSelected() ? MF_ENABLED : MF_GRAYED) );
 		::EnableMenuItem( menu, ID_CMD_DELETE, MF_BYCOMMAND|(edit_.getCursor().isSelected() ? MF_ENABLED : MF_GRAYED) );
+		::EnableMenuItem( menu, ID_CMD_UNINORMC, MF_BYCOMMAND|(normable ? MF_ENABLED : MF_GRAYED) );
+		::EnableMenuItem( menu, ID_CMD_UNINORMD, MF_BYCOMMAND|(normable ? MF_ENABLED : MF_GRAYED) );
+		::EnableMenuItem( menu, ID_CMD_UNINORMKC, MF_BYCOMMAND|(normable ? MF_ENABLED : MF_GRAYED) );
+		::EnableMenuItem( menu, ID_CMD_UNINORMKD, MF_BYCOMMAND|(normable ? MF_ENABLED : MF_GRAYED) );
 		::EnableMenuItem( menu, ID_CMD_UNDO, MF_BYCOMMAND|(edit_.getDoc().isUndoAble() ? MF_ENABLED : MF_GRAYED) );
 		::EnableMenuItem( menu, ID_CMD_REDO, MF_BYCOMMAND|(edit_.getDoc().isRedoAble() ? MF_ENABLED : MF_GRAYED) );
 		::EnableMenuItem( menu, ID_CMD_RECONV, MF_BYCOMMAND|(edit_.getCursor().isSelected() && ime().IsIME() && ime().CanReconv() ? MF_ENABLED : MF_GRAYED) );
