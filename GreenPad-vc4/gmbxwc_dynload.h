@@ -26,6 +26,7 @@
 #define _GMBXWC_DYNLOAD_H_
 
 #include "gmbxwc.h"
+#include "gmbxwc_norm.h"
 
 /* The DLL boundary uses __cdecl. Spell it out: some consumers
  * (e.g. GreenPad VS projects defaulting to FastCall) do not use
@@ -55,6 +56,12 @@ typedef unsigned long (GMBXWC_CALL *PFN_CodePage_IndexedMB2WC)(unsigned long ind
 typedef unsigned long (GMBXWC_CALL *PFN_CodePage_IndexedWC2MB)(unsigned long index,
                       const wchar_t* src, unsigned long src_len,
                       unsigned char* dest, unsigned long dest_max, BOOL* lpbUnmapped);
+typedef GmbxwcNormalizer* (GMBXWC_CALL *PFN_InitUnicodeNormalizer)(const unsigned char* blob);
+typedef void (GMBXWC_CALL *PFN_FreeUnicodeNormalizer)(GmbxwcNormalizer* norm);
+typedef unsigned long (GMBXWC_CALL *PFN_NormalizeUTF16)(const GmbxwcNormalizer* norm,
+                      const wchar_t* src, unsigned long src_len, unsigned long form,
+                      wchar_t* dest, unsigned long dest_max);
+typedef GmbxwcNormalizer* (GMBXWC_CALL *PFN_CodePage_CreateNormalizer)(void);
 
 /* Resolved entry-point table; fill with GmbxwcApi_Load. */
 typedef struct {
@@ -68,9 +75,13 @@ typedef struct {
     PFN_CodePage_CreateConverter CreateConverter;
     PFN_CodePage_IndexedMB2WC IndexedMB2WC;
     PFN_CodePage_IndexedWC2MB IndexedWC2MB;
+    PFN_InitUnicodeNormalizer InitUnicodeNormalizer;
+    PFN_FreeUnicodeNormalizer FreeUnicodeNormalizer;
+    PFN_NormalizeUTF16 NormalizeUTF16;
+    PFN_CodePage_CreateNormalizer CreateNormalizer;
 } GmbxwcApi;
 
-/* Resolve all 10 exports. Returns TRUE on success, FALSE if the module
+/* Resolve all 14 exports. Returns TRUE on success, FALSE if the module
    handle is bad, pApi is NULL, or any export is missing (pApi untouched). */
 static BOOL GmbxwcApi_Load(HMODULE hDll, GmbxwcApi* pApi) {
     GmbxwcApi api;
@@ -97,6 +108,14 @@ static BOOL GmbxwcApi_Load(HMODULE hDll, GmbxwcApi* pApi) {
         (PFN_CodePage_IndexedMB2WC)GetProcAddress(hDll, "CodePage_IndexedMB2WC");
     api.IndexedWC2MB =
         (PFN_CodePage_IndexedWC2MB)GetProcAddress(hDll, "CodePage_IndexedWC2MB");
+    api.InitUnicodeNormalizer =
+        (PFN_InitUnicodeNormalizer)GetProcAddress(hDll, "InitUnicodeNormalizer");
+    api.FreeUnicodeNormalizer =
+        (PFN_FreeUnicodeNormalizer)GetProcAddress(hDll, "FreeUnicodeNormalizer");
+    api.NormalizeUTF16 =
+        (PFN_NormalizeUTF16)GetProcAddress(hDll, "NormalizeUTF16");
+    api.CreateNormalizer =
+        (PFN_CodePage_CreateNormalizer)GetProcAddress(hDll, "CodePage_CreateNormalizer");
     if (api.InitCodePageConverter == NULL
         || api.FreeCodePageConverter == NULL
         || api.MB2WC == NULL
@@ -106,7 +125,11 @@ static BOOL GmbxwcApi_Load(HMODULE hDll, GmbxwcApi* pApi) {
         || api.FindIndexForCodePage == NULL
         || api.CreateConverter == NULL
         || api.IndexedMB2WC == NULL
-        || api.IndexedWC2MB == NULL) {
+        || api.IndexedWC2MB == NULL
+        || api.InitUnicodeNormalizer == NULL
+        || api.FreeUnicodeNormalizer == NULL
+        || api.NormalizeUTF16 == NULL
+        || api.CreateNormalizer == NULL) {
         return FALSE;
     }
     *pApi = api;

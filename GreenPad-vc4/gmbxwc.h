@@ -4,6 +4,18 @@
 #include <stdlib.h>
 #include <windows.h>
 
+/* Packed table container (built by the Python table scripts, decoded here):
+ *   'CPLZ' | u32 raw_size | u32 payload_size | u32 stride | LZ0 v0.1 payload
+ * The payload decodes to raw_size bytes that are the blob with its bytes
+ * de-interleaved by `stride` (stride 1 = no transform). InitCodePageConverter
+ * accepts either a raw blob or this container. */
+#define GMBXWC_PACKED_MAGIC 0x5A4C5043UL /* 'CPLZ' */
+#define GMBXWC_PACKED_HDR_SIZE 16
+
+/* 'CPB2' is 'CPBL' with a 48-byte header and an extra 1 MB -> 2 codepoint
+   expansion section at off_expansions (CodePageExpansion entries). */
+#define GMBXWC_CPB2_MAGIC 0x32425043UL /* 'CPB2' */
+
 /* Struct layouts for the raw binary blobs */
 typedef struct {
     unsigned char min_trail;
@@ -26,7 +38,7 @@ typedef struct {
 
 /* Unified Program Header Mapping for Binary Blobs */
 typedef struct {
-    unsigned long magic;         /* 'CPBL', 'C219', or 'GB18' */
+    unsigned long magic;         /* 'CPBL', 'CPB2', 'C219', or 'GB18' */
     unsigned long code_page;
     unsigned long off_windows;
     unsigned long off_pool;
@@ -37,6 +49,23 @@ typedef struct {
     unsigned long is_32bit_pool;
     unsigned long def_char;   /* NEW: Code Page specified default char for unmapped */
 } CodePageHeader;
+
+/* One MB sequence with two Unicode codepoints (HKSCS compatibility mappings).
+   `mb_val` is the 2-byte sequence as (lead << 8) | trail; both codepoints are
+   BMP. Entries are indexed by the engine but do not need to be sorted. */
+typedef struct {
+    unsigned short mb_val;
+    unsigned short cp1;
+    unsigned short cp2;
+    unsigned short reserved;
+} CodePageExpansion;
+
+/* 'CPB2' header: the regular 40-byte header plus the expansion section. */
+typedef struct {
+    CodePageHeader base;
+    unsigned long off_expansions;
+    unsigned long expansion_count;
+} CodePageHeaderV2;
 
 /* Unified Context Structure */
 typedef struct {
@@ -66,6 +95,14 @@ typedef struct {
     const unsigned short* dbcs_lead_table;
     const unsigned short* sbcs_table;
     const unsigned short* dbcs_first_byte_table;
+
+    /* Non-NULL when this context owns a decompressed copy of a packed blob.
+       FreeCodePageConverter() releases it; callers never touch it. */
+    unsigned char* owned_blob;
+
+    /* 'CPB2' 1 MB -> 2 codepoint expansions (NULL/0 for other blobs). */
+    const CodePageExpansion* expansions;
+    unsigned long expansion_count;
 } CodePageContext;
 
 #define EBCDIC_MODE_SBCS 0
@@ -81,6 +118,9 @@ typedef struct {
 #endif
 
 /* Unified Conversion Functions */
+/* InitCodePageConverter accepts a plain blob or a packed 'CPLZ' container.
+   For packed input the context owns a decompressed copy, released by
+   FreeCodePageConverter. */
 GMBXWC_API CodePageContext* InitCodePageConverter(const unsigned char* blob_data);
 GMBXWC_API void FreeCodePageConverter(CodePageContext* ctx);
 GMBXWC_API unsigned long CodePage_MB2WC(const CodePageContext* ctx, 
@@ -96,7 +136,7 @@ GMBXWC_API unsigned long CodePage_WC2MB(const CodePageContext* ctx,
    CodePage_IndexedMB2WC, or CodePage_IndexedWC2MB. */
 typedef struct {
     unsigned long code_page;   /* Windows codepage ID, e.g. 932, 54936, 21937, 20000 */
-    const char* blob_name;     /* CPBL filename baked into the DLL, e.g. "CP932.DAT" */
+    const char* blob_name;     /* CPBL filename (resource in gmbxwc.dll, entry in the ext bundle) */
     const char* display_name;  /* Human-readable label, e.g. "Shift-JIS (CP932)" */
 } EmbeddedTableInfo;
 
