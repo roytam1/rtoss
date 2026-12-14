@@ -147,6 +147,21 @@ ulong GmbxwcCount();
 //@{ Table info: codepage + ASCII display name //@}
 bool GmbxwcTable( ulong idx, ulong* codepage, const char** displayName );
 
+//@{ Unicode normalization forms (match gmbxwc's NormalizeUTF16) //@}
+enum GmbxwcNormForm {
+	GmbxwcNFC  = 1, // canonical composition
+	GmbxwcNFD  = 2, // canonical decomposition
+	GmbxwcNFKC = 4, // compatibility composition
+	GmbxwcNFKD = 8  // compatibility decomposition
+};
+
+//@{ True when gmbxwc.dll and its NORM data are available //@}
+bool GmbxwcCanNormalize();
+
+//@{ Normalize UTF-16 text. Returns a new[] buffer (caller deletes[]),
+//    or NULL on failure. outlen receives the length in unicode units. //@}
+unicode* GmbxwcNormalize( int form, const unicode* src, ulong len, ulong* outlen );
+
 struct TextFileRPimpl;
 struct TextFileWPimpl;
 

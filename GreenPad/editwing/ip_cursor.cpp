@@ -525,6 +525,37 @@ void Cursor::Paste()
 	}
 }
 
+void Cursor::NormalizeSelection( int form )
+{
+	if( cur_ == sel_ )
+		return;
+
+	DPos dm = Min( cur_, sel_ ), dM = Max( cur_, sel_ );
+	ulong len = doc_.getRangeLength( dm, dM );
+	if( len == 0 )
+		return;
+
+	unicode* src = new unicode[len+1];
+	if( src == NULL )
+		return;
+	doc_.getText( src, dm, dM );
+	src[len] = 0;
+
+	ulong newlen = 0;
+	unicode* dst = ki::GmbxwcNormalize( form, src, len, &newlen );
+	delete [] src;
+	if( dst == NULL )
+		return;
+
+	doc_.Execute( Replace( cur_, sel_, dst, newlen ) );
+	delete [] dst;
+
+	// Keep the normalized text selected.
+	DPos end = cur_;
+	MoveCur( dm, false );
+	MoveCur( end, true );
+}
+
 
 
 //-------------------------------------------------------------------------

@@ -110,6 +110,10 @@
 #define ID_CMD_RECONV                   40036
 #define ID_CMD_TOGGLEIME                40037
 #define ID_CMD_HELPABOUT                40038
+#define ID_CMD_UNINORMC                 40039
+#define ID_CMD_UNINORMD                 40040
+#define ID_CMD_UNINORMKC                40041
+#define ID_CMD_UNINORMKD                40042
 #define ID_CMD_MRU                      40200
 #define ID_CMD_DOCTYPE                  40300
 
@@ -118,7 +122,7 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        113
-#define _APS_NEXT_COMMAND_VALUE         40039
+#define _APS_NEXT_COMMAND_VALUE         40043
 #define _APS_NEXT_CONTROL_VALUE         1036
 #define _APS_NEXT_SYMED_VALUE           102
 #endif

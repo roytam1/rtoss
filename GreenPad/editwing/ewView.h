@@ -227,6 +227,9 @@ public:
 	void Copy();
 	void Paste();
 
+	//@{ Unicode-normalize the selected text //@}
+	void NormalizeSelection( int form );
+
 	// 選択テキスト取得
 	ki::aarr<unicode> getSelectedStr() const;
 

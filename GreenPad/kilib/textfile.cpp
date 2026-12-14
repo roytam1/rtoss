@@ -25,6 +25,8 @@ namespace {
 HMODULE hGmbxwc = NULL;
 GmbxwcApi gmbxwcApi;
 bool gmbxwcTried = false;
+GmbxwcNormalizer* gmbxwcNorm = NULL;
+bool gmbxwcNormTried = false;
 
 const TCHAR* GmbxwcDllName()
 {
@@ -114,6 +116,53 @@ bool ki::GmbxwcTable( ulong idx, ulong* codepage, const char** displayName )
 #else
 	(void)idx; (void)codepage; (void)displayName;
 	return false;
+#endif
+}
+
+// Normalization contexts are shared (like the code page cache) and live as
+// long as the DLL stays loaded. The DLL is never unloaded by this module.
+bool ki::GmbxwcCanNormalize()
+{
+#ifndef NO_GMBXWC
+	if( !EnsureGmbxwc() )
+		return false;
+	if( !gmbxwcNormTried )
+	{
+		gmbxwcNormTried = true;
+		gmbxwcNorm = gmbxwcApi.CreateNormalizer();
+	}
+	return gmbxwcNorm != NULL;
+#else
+	return false;
+#endif
+}
+
+unicode* ki::GmbxwcNormalize( int form, const unicode* src, ulong len, ulong* outlen )
+{
+	if( outlen )
+		*outlen = 0;
+#ifndef NO_GMBXWC
+	if( src == NULL || len == 0 || !GmbxwcCanNormalize() )
+		return NULL;
+	ulong need = gmbxwcApi.NormalizeUTF16( gmbxwcNorm, src, len, (ulong)form, NULL, 0 );
+	if( need == 0 )
+		return NULL;
+	unicode* dst = new unicode[need+1];
+	if( dst == NULL )
+		return NULL;
+	ulong got = gmbxwcApi.NormalizeUTF16( gmbxwcNorm, src, len, (ulong)form, dst, need );
+	if( got == 0 || need < got )
+	{
+		delete [] dst;
+		return NULL;
+	}
+	dst[got] = 0;
+	if( outlen )
+		*outlen = got;
+	return dst;
+#else
+	(void)form; (void)src; (void)len;
+	return NULL;
 #endif
 }
 
