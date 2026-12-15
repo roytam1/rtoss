@@ -87,6 +87,8 @@ public:
   // certain amount of data is enough
   PRBool GotEnoughData() {return mTotalChars > ENOUGH_DATA_THRESHOLD;}
 
+  PRUint32 GetTotalChars() const {return mTotalChars;}
+
 protected:
   //we do not handle character base on its original encoding string, but 
   //convert this encoding string to a number, here called order.
@@ -153,6 +155,25 @@ protected:
   }
 };
 
+class JohabDistributionAnalysis : public CharDistributionAnalysis
+{
+public:
+  JohabDistributionAnalysis();
+protected:
+  //for Johab encoding, we are interested
+  //  first  byte range: 0x88 -- 0xd3
+  //  second byte range: 0x41 -- 0xfe
+  //no validation needed here. State machine has done that
+  PRInt32 GetOrder(const char* str)
+  { PRUint8 c = str[0];
+    if ((0x88 <= c) && (c <= 0xd3))
+      return JohabToEUCKR(c, str[1]);
+    return -1;
+  }
+private:
+  PRInt32 JohabToEUCKR(PRUint8 c1, PRUint8 c2);
+};
+
 class GB2312DistributionAnalysis : public CharDistributionAnalysis
 {
 public:
@@ -171,25 +192,6 @@ protected:
 };
 
 
-class Big5DistributionAnalysis : public CharDistributionAnalysis
-{
-public:
-  Big5DistributionAnalysis();
-protected:
-  //for big5 encoding, we are interested 
-  //  first  byte range: 0xa4 -- 0xfe
-  //  second byte range: 0x40 -- 0x7e , 0xa1 -- 0xfe
-  //no validation needed here. State machine has done that
-  PRInt32 GetOrder(const char* str) 
-  { if ((unsigned char)*str >= (unsigned char)0xa4)  
-      if ((unsigned char)str[1] >= (unsigned char)0xa1)
-        return 157*((unsigned char)str[0]-(unsigned char)0xa4) + (unsigned char)str[1] - (unsigned char)0xa1 +63;
-      else
-        return 157*((unsigned char)str[0]-(unsigned char)0xa4) + (unsigned char)str[1] - (unsigned char)0x40;
-    else
-      return -1;
-  }
-};
 
 class SJISDistributionAnalysis : public CharDistributionAnalysis
 {

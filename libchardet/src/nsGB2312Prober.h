@@ -56,6 +56,7 @@ public:
   nsProbingState GetState(void) {return mState;}
   void      Reset(void);
   float     GetConfidence(void);
+  PRUint32  GetTotalChars(void) {return mDistributionAnalyser.GetTotalChars();}
 
 protected:
   void      GetDistribution(PRUint32 aCharLen, const char* aStr);

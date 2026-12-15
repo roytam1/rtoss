@@ -95,17 +95,19 @@ public:
 
     virtual ~DllDetector()
     {
-	if (charset_) delete charset_;
+	if (charset_) delete [] charset_;
     }
 
     virtual void Report(const char* charset)
     {
+	if (charset_) delete [] charset_;
 	charset_ = strdupNew(charset);
     }
 
     virtual void Reset()
     {
 	nsUniversalDetector::Reset();
+	if (charset_) delete [] charset_;
 	charset_ = strdupNew("");
     }
 
@@ -154,6 +156,7 @@ CHARDET_IMEXPORT
 int chardet_handle_data(chardet_t det, const char* data, unsigned int len)
 {
     if (det) {
+	if (!data && len > 0) return CHARDET_RESULT_NOMEMORY;
 	nsresult ret = ((DllDetector*)det)->HandleData(data, (PRUint32)len);
 	if (ret == NS_OK) {
 	    return CHARDET_RESULT_OK;

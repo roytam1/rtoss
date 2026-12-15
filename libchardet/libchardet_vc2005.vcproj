@@ -727,10 +727,6 @@
 				>
 			</File>
 			<File
-				RelativePath=".\src\LangCyrillicModel.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\src\LangDanishModel.cpp"
 				>
 			</File>
@@ -775,6 +771,102 @@
 				>
 			</File>
 			<File
+				RelativePath=".\src\LangBelarusianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangCatalanModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangCroatianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangCzechModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangEnglishModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangEstonianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangFinnishModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangGeorgianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangIrishModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangItalianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangLatvianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangLithuanianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangMacedonianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangMalteseModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangNorwegianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangPolishModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangPortugueseModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangRomanianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangRussianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangSerbianModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangSlovakModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangSloveneModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangSwedishModel.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\LangUkrainianModel.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\src\nsBig5Prober.cpp"
 				>
 			</File>
@@ -808,6 +900,10 @@
 			</File>
 			<File
 				RelativePath=".\src\nsHebrewProber.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\src\nsJohabProber.cpp"
 				>
 			</File>
 			<File
@@ -957,6 +1053,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\src\nsJohabProber.h"
+				>
+			</File>
+			<File
 				RelativePath=".\src\nsLatin1Prober.h"
 				>
 			</File>
@@ -970,6 +1070,10 @@
 			</File>
 			<File
 				RelativePath=".\src\nsSBCharSetProber.h"
+				>
+			</File>
+			<File
+				RelativePath=".\src\nsSBCharSetProber-generated.h"
 				>
 			</File>
 			<File

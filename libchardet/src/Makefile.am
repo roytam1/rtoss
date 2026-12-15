@@ -47,21 +47,53 @@ LangHebrewModel.cpp \
 nsLatin1Prober.cpp \
 nsSJISProber.h \
 tables/JISFreq.tab \
-tables/Big5Freq.tab \
+tables/JohabFreq.tab \
 tables/EUCTWFreq.tab \
 tables/GB2312Freq.tab \
 tables/EUCKRFreq.tab \
 nsUTF8Prober.cpp \
 nsSJISProber.cpp \
-LangCyrillicModel.cpp \
 LangArabicModel.cpp \
+LangBelarusianModel.cpp \
+LangBulgarianModel.cpp \
+LangCatalanModel.cpp \
+LangCroatianModel.cpp \
+LangCzechModel.cpp \
 LangDanishModel.cpp \
+LangEnglishModel.cpp \
 LangEsperantoModel.cpp \
+LangEstonianModel.cpp \
+LangFinnishModel.cpp \
 LangFrenchModel.cpp \
+LangGeorgianModel.cpp \
 LangGermanModel.cpp \
+LangGreekModel.cpp \
+LangHebrewModel.cpp \
+LangHungarianModel.cpp \
+LangIrishModel.cpp \
+LangItalianModel.cpp \
+LangLatvianModel.cpp \
+LangLithuanianModel.cpp \
+LangMacedonianModel.cpp \
+LangMalteseModel.cpp \
+LangNorwegianModel.cpp \
+LangPolishModel.cpp \
+LangPortugueseModel.cpp \
+LangRomanianModel.cpp \
+LangRussianModel.cpp \
+LangSerbianModel.cpp \
+LangSlovakModel.cpp \
+LangSloveneModel.cpp \
 LangSpanishModel.cpp \
+LangSwedishModel.cpp \
+LangThaiModel.cpp \
 LangTurkishModel.cpp \
-LangVietnameseModel.cpp
+LangUkrainianModel.cpp \
+LangVietnameseModel.cpp \
+nsJohabProber.cpp \
+nsJohabProber.h \
+nsSBCharSetProber-generated.h \
+tables/JohabFreq.tab
 
 AM_CXXFLAGS = -Wall -Wno-non-virtual-dtor -nostdinc++ -fno-rtti -fno-exceptions
 include_HEADERS = chardet.h

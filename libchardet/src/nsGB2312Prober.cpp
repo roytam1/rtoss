@@ -54,6 +54,9 @@ nsProbingState nsGB18030Prober::HandleData(const char* aBuf, PRUint32 aLen)
 {
   PRUint32 codingState;
 
+
+  if (aLen == 0)
+    return mState;
   for (PRUint32 i = 0; i < aLen; i++)
   {
     codingState = mCodingSM->NextState(aBuf[i]);

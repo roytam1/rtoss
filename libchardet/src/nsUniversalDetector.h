@@ -71,6 +71,8 @@ public:
 protected:
    virtual void Report(const char* aCharset) = 0;
    virtual void Reset();
+   nsresult HandleDataInternal(const char* aBuf, PRUint32 aLen);
+   void CheckBOM(const char* aBuf, PRUint32 aLen);
    nsInputState  mInputState;
    PRBool  mNbspFound;
    PRBool  mDone;
@@ -78,6 +80,8 @@ protected:
    PRBool  mStart;
    PRBool  mGotData;
    char    mLastChar;
+   char    mStartBuf[4];
+   PRUint32 mStartLen;
    const char *  mDetectedCharset;
    float   mDetectedConfidence;
    short   mDetectedIsBOM;

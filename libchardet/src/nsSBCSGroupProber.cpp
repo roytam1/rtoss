@@ -1,6 +1,4 @@
-/* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 2 -*-
- * vim600: et sw=2 ts=2 fdm=marker
- */
+/* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 2 -*- */
 /* ***** BEGIN LICENSE BLOCK *****
  * Version: MPL 1.1/GPL 2.0/LGPL 2.1
  *
@@ -38,87 +36,230 @@
  *
  * ***** END LICENSE BLOCK ***** */
 
+#include <assert.h>
 #include <stdio.h>
 #include "prmem.h"
 
 #include "nsSBCharSetProber.h"
+#include "nsSBCharSetProber-generated.h"
 #include "nsSBCSGroupProber.h"
 
 #include "nsHebrewProber.h"
 
 nsSBCSGroupProber::nsSBCSGroupProber()
 {
-  mProbers[0] = new nsSingleByteCharSetProber(&Win1251_CyrillicModel);
-  mProbers[1] = new nsSingleByteCharSetProber(&Koi8r_CyrillicModel);
-  mProbers[2] = new nsSingleByteCharSetProber(&Latin5_CyrillicModel);
-  mProbers[3] = new nsSingleByteCharSetProber(&MacCyrillicModel);
-  mProbers[4] = new nsSingleByteCharSetProber(&Ibm866_CyrillicModel);
-  mProbers[5] = new nsSingleByteCharSetProber(&Ibm855_CyrillicModel);
-  mProbers[6] = new nsSingleByteCharSetProber(&Latin7_GreekModel);
-  mProbers[7] = new nsSingleByteCharSetProber(&Win1253_GreekModel);
-  mProbers[8] = new nsSingleByteCharSetProber(&Latin5_BulgarianModel);
-  mProbers[9] = new nsSingleByteCharSetProber(&Win1251_BulgarianModel);
-
   nsHebrewProber *hebprober = new nsHebrewProber();
-  // Notice: Any change in these indexes - 10,11,12 must be reflected
-  // in the code below as well.
-  mProbers[10] = hebprober;
-  mProbers[11] = new nsSingleByteCharSetProber(&Win1255_HebrewModel, PR_FALSE, hebprober); // Logical Hebrew
-  mProbers[12] = new nsSingleByteCharSetProber(&Win1255_HebrewModel, PR_TRUE, hebprober); // Visual Hebrew
+  PRUint32        heb_prober_idx;
+  PRUint32        n = 0;
+
+  mFilterBuffer = 0;
+  mFilterBufferSize = 0;
+
+  /* We create more probers than sequence models because of Hebrew handling,
+   * making Windows_1255HebrewModel and Ibm862HebrewModel used twice, while
+   * Iso_8859_8HebrewModel is currently unused.
+   */
+  n_sbcs_probers = NUM_OF_SEQUENCE_MODELS + 2;
+  mProbers      = new nsCharSetProber*[n_sbcs_probers];
+  mIsActive     = new PRBool[n_sbcs_probers];
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1251RussianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Koi8_RRussianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_5RussianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Mac_CyrillicRussianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm866RussianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm855RussianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_7GreekModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1253GreekModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Cp737GreekModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_5BulgarianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1251BulgarianModel);
+
+  heb_prober_idx = n;
+  mProbers[n++] = hebprober;
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1255HebrewModel, PR_FALSE, hebprober); // Logical Hebrew
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1255HebrewModel, PR_TRUE, hebprober); // Visual Hebrew
   // Tell the Hebrew prober about the logical and visual probers
-  if (mProbers[10] && mProbers[11] && mProbers[12]) // all are not null
+  if (mProbers[heb_prober_idx] && mProbers[heb_prober_idx + 1] && mProbers[heb_prober_idx + 2]) // all are not null
   {
-    hebprober->SetModelProbers(mProbers[11], mProbers[12]);
+    hebprober->SetModelProbers(mProbers[heb_prober_idx + 1], mProbers[heb_prober_idx + 2]);
   }
   else // One or more is null. avoid any Hebrew probing, null them all
   {
-    for (PRUint32 i = 10; i <= 12; ++i)
-    { 
-      delete mProbers[i]; 
-      mProbers[i] = 0; 
+    for (PRUint32 i = heb_prober_idx; i <= heb_prober_idx + 2; ++i)
+    {
+      delete mProbers[i];
+      mProbers[i] = 0;
     }
   }
+  /* XXX: I should verify a bit more closely the Hebrew case. It doesn't look to
+   * me like the additional data handling in nsHebrewProber is really needed
+   * ("Final letter analysis for logical-visual decision").
+   * For this new support of Hebrew with IBM-862, aka CP862, I just directly use
+   * the direct model (in 2 modes, reversed or not, so that it handles both the
+   * logical and visual hebrew cases (Wikipedia says: "Hebrew text encoded using
+   * code page 862 was usually stored in visual order; nevertheless, a few DOS
+   * applications, notably a word processor named EinsteinWriter, stored Hebrew
+   * in logical order.")
+   */
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm862HebrewModel, PR_FALSE, NULL); // Logical Hebrew
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm862HebrewModel, PR_TRUE, NULL); // Visual Hebrew
 
-  mProbers[13] = new nsSingleByteCharSetProber(&Latin2_HungarianModel);
-  mProbers[14] = new nsSingleByteCharSetProber(&Win1250_HungarianModel);
-  mProbers[15] = new nsSingleByteCharSetProber(&TIS620_ThaiModel);
-  mProbers[16] = new nsSingleByteCharSetProber(&Latin11_ThaiModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Tis_620ThaiModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_11ThaiModel);
 
-  mProbers[17] = new nsSingleByteCharSetProber(&Latin6_ArabicModel);
-  mProbers[18] = new nsSingleByteCharSetProber(&Windows1256_ArabicModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1FrenchModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15FrenchModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252FrenchModel);
 
-  mProbers[19] = new nsSingleByteCharSetProber(&Latin15_DanishModel);
-  mProbers[20] = new nsSingleByteCharSetProber(&Latin1_DanishModel);
-  mProbers[21] = new nsSingleByteCharSetProber(&Windows1252_DanishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1SpanishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15SpanishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252SpanishModel);
 
-  mProbers[22] = new nsSingleByteCharSetProber(&Latin3_EsperantoModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_2HungarianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1250HungarianModel);
 
-  mProbers[23] = new nsSingleByteCharSetProber(&Latin1_FrenchModel);
-  mProbers[24] = new nsSingleByteCharSetProber(&Latin15_FrenchModel);
-  mProbers[25] = new nsSingleByteCharSetProber(&Windows1252_FrenchModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1GermanModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252GermanModel);
 
-  mProbers[26] = new nsSingleByteCharSetProber(&Latin1_GermanModel);
-  mProbers[27] = new nsSingleByteCharSetProber(&Windows1252_GermanModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_3EsperantoModel);
 
-  mProbers[28] = new nsSingleByteCharSetProber(&Latin1_SpanishModel);
-  mProbers[29] = new nsSingleByteCharSetProber(&Latin15_SpanishModel);
-  mProbers[30] = new nsSingleByteCharSetProber(&Windows1252_SpanishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_3TurkishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_9TurkishModel);
 
-  mProbers[31] = new nsSingleByteCharSetProber(&Latin3_TurkishModel);
-  mProbers[32] = new nsSingleByteCharSetProber(&Latin9_TurkishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_6ArabicModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1256ArabicModel);
 
-  mProbers[33] = new nsSingleByteCharSetProber(&Viscii_VietnameseModel);
-  mProbers[34] = new nsSingleByteCharSetProber(&Windows1258_VietnameseModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&VisciiVietnameseModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1258VietnameseModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15DanishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1DanishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252DanishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm865DanishModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_13LithuanianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_10LithuanianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_4LithuanianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_13LatvianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_10LatvianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_4LatvianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1PortugueseModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_9PortugueseModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15PortugueseModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252PortugueseModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_3MalteseModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1250CzechModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_2CzechModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Mac_CentraleuropeCzechModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm852CzechModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1250SlovakModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_2SlovakModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Mac_CentraleuropeSlovakModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm852SlovakModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1250PolishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_2PolishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_13PolishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_16PolishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Mac_CentraleuropePolishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm852PolishModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1FinnishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_4FinnishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_9FinnishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_13FinnishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15FinnishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252FinnishModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1ItalianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_3ItalianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_9ItalianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15ItalianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252ItalianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1250CroatianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_2CroatianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_13CroatianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_16CroatianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Mac_CentraleuropeCroatianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm852CroatianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252EstonianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1257EstonianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_4EstonianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_13EstonianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15EstonianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1IrishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_9IrishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15IrishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252IrishModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1250RomanianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_2RomanianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_16RomanianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm852RomanianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1250SloveneModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_2SloveneModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_16SloveneModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Mac_CentraleuropeSloveneModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm852SloveneModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1SwedishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_4SwedishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_9SwedishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15SwedishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252SwedishModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_15NorwegianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1NorwegianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252NorwegianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm865NorwegianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1EnglishModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252EnglishModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1251BelarusianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_5BelarusianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1251UkrainianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1251SerbianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_5SerbianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1251MacedonianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Ibm855MacedonianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_5MacedonianModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Iso_8859_1CatalanModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Windows_1252CatalanModel);
+
+  mProbers[n++] = new nsSingleByteCharSetProber(&Georgian_AcademyGeorgianModel);
+  mProbers[n++] = new nsSingleByteCharSetProber(&Georgian_PsGeorgianModel);
+
+  assert (n_sbcs_probers == n);
 
   Reset();
 }
 
 nsSBCSGroupProber::~nsSBCSGroupProber()
 {
-  for (PRUint32 i = 0; i < NUM_OF_SBCS_PROBERS; i++)
+  for (PRUint32 i = 0; i < n_sbcs_probers; i++)
   {
     delete mProbers[i];
   }
+  delete [] mProbers;
+  delete [] mIsActive;
+  PR_FREEIF(mFilterBuffer);
 }
 
 
@@ -139,7 +280,7 @@ const char* nsSBCSGroupProber::GetCharSetName()
 void  nsSBCSGroupProber::Reset(void)
 {
   mActiveNum = 0;
-  for (PRUint32 i = 0; i < NUM_OF_SBCS_PROBERS; i++)
+  for (PRUint32 i = 0; i < n_sbcs_probers; i++)
   {
     if (mProbers[i]) // not null
     {
@@ -159,7 +300,6 @@ nsProbingState nsSBCSGroupProber::HandleData(const char* aBuf, PRUint32 aLen)
 {
   nsProbingState st;
   PRUint32 i;
-  char *newBuf1 = 0;
   PRUint32 newLen1 = 0;
 
   //apply filter to original buffer, and we got new buffer back
@@ -168,17 +308,28 @@ nsProbingState nsSBCSGroupProber::HandleData(const char* aBuf, PRUint32 aLen)
   //this is done without any consideration to KeepEnglishLetters
   //of each prober since as of now, there are no probers here which
   //recognize languages with English characters.
-  if (!FilterWithoutEnglishLetters(aBuf, aLen, &newBuf1, newLen1))
-    goto done;
+  if (aLen == 0)
+    return mState;
+
+  if (aLen > mFilterBufferSize)
+  {
+    char* newFilterBuffer = (char*)PR_Malloc(aLen);
+    if (!newFilterBuffer)
+      return mState;
+    PR_FREEIF(mFilterBuffer);
+    mFilterBuffer = newFilterBuffer;
+    mFilterBufferSize = aLen;
+  }
+  FilterWithoutEnglishLettersToBuffer(aBuf, aLen, mFilterBuffer, newLen1);
   
   if (newLen1 == 0)
-    goto done; // Nothing to see here, move on.
+    return mState; // Nothing to see here, move on.
 
-  for (i = 0; i < NUM_OF_SBCS_PROBERS; i++)
+  for (i = 0; i < n_sbcs_probers; i++)
   {
      if (!mIsActive[i])
        continue;
-     st = mProbers[i]->HandleData(newBuf1, newLen1);
+     st = mProbers[i]->HandleData(mFilterBuffer, newLen1);
      if (st == eFoundIt)
      {
        mBestGuess = i;
@@ -197,16 +348,13 @@ nsProbingState nsSBCSGroupProber::HandleData(const char* aBuf, PRUint32 aLen)
      }
   }
 
-done:
-  PR_FREEIF(newBuf1);
-
   return mState;
 }
 
 float nsSBCSGroupProber::GetConfidence(void)
 {
   PRUint32 i;
-  float bestConf = 0.0, cf;
+  volatile float bestConf = 0.0f, cf;
 
   switch (mState)
   {
@@ -215,12 +363,14 @@ float nsSBCSGroupProber::GetConfidence(void)
   case eNotMe:
     return (float)0.01;  //sure no
   default:
-    for (i = 0; i < NUM_OF_SBCS_PROBERS; i++)
+    for (i = 0; i < n_sbcs_probers; i++)
     {
       if (!mIsActive[i])
         continue;
       cf = mProbers[i]->GetConfidence();
-      if (bestConf < cf)
+      /* Use a small tolerance so that x87 extended-precision return values
+       * do not override an earlier model with the exact same confidence. */
+      if (cf > bestConf + 1e-5f)
       {
         bestConf = cf;
         mBestGuess = i;
@@ -238,7 +388,7 @@ void nsSBCSGroupProber::DumpStatus()
   
   cf = GetConfidence();
   printf(" SBCS Group Prober --------begin status \r\n");
-  for (i = 0; i < NUM_OF_SBCS_PROBERS; i++)
+  for (i = 0; i < n_sbcs_probers; i++)
   {
     if (!mIsActive[i])
       printf("  inactive: [%s] (i.e. confidence is too low).\r\n", mProbers[i]->GetCharSetName());

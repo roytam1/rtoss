@@ -59,30 +59,61 @@ libchardet_la_LIBADD =
 am_libchardet_la_OBJECTS = libchardet_la-CharDistribution.lo \
 	libchardet_la-nsEscCharsetProber.lo \
 	libchardet_la-nsCharSetProber.lo \
-	libchardet_la-nsSBCSGroupProber.lo libchardet_la-impl.lo \
-	libchardet_la-JpCntx.lo libchardet_la-LangThaiModel.lo \
+	libchardet_la-nsSBCSGroupProber.lo \
+	libchardet_la-impl.lo \
+	libchardet_la-JpCntx.lo \
 	libchardet_la-nsMBCSGroupProber.lo \
-	libchardet_la-nsBig5Prober.lo libchardet_la-nsEUCTWProber.lo \
-	libchardet_la-nsEscSM.lo libchardet_la-nsEUCKRProber.lo \
-	libchardet_la-LangGreekModel.lo \
+	libchardet_la-nsBig5Prober.lo \
+	libchardet_la-nsEUCTWProber.lo \
+	libchardet_la-nsEscSM.lo \
+	libchardet_la-nsEUCKRProber.lo \
 	libchardet_la-nsUniversalDetector.lo \
-	libchardet_la-LangBulgarianModel.lo libchardet_la-nsMBCSSM.lo \
+	libchardet_la-nsMBCSSM.lo \
 	libchardet_la-nsSBCharSetProber.lo \
-	libchardet_la-LangHungarianModel.lo \
-	libchardet_la-nsGB2312Prober.lo libchardet_la-nsEUCJPProber.lo \
+	libchardet_la-nsGB2312Prober.lo \
+	libchardet_la-nsEUCJPProber.lo \
 	libchardet_la-nsHebrewProber.lo \
-	libchardet_la-LangHebrewModel.lo \
-	libchardet_la-nsLatin1Prober.lo libchardet_la-nsUTF8Prober.lo \
+	libchardet_la-nsLatin1Prober.lo \
+	libchardet_la-nsUTF8Prober.lo \
 	libchardet_la-nsSJISProber.lo \
-	libchardet_la-LangCyrillicModel.lo \
 	libchardet_la-LangArabicModel.lo \
+	libchardet_la-LangBelarusianModel.lo \
+	libchardet_la-LangBulgarianModel.lo \
+	libchardet_la-LangCatalanModel.lo \
+	libchardet_la-LangCroatianModel.lo \
+	libchardet_la-LangCzechModel.lo \
 	libchardet_la-LangDanishModel.lo \
+	libchardet_la-LangEnglishModel.lo \
 	libchardet_la-LangEsperantoModel.lo \
+	libchardet_la-LangEstonianModel.lo \
+	libchardet_la-LangFinnishModel.lo \
 	libchardet_la-LangFrenchModel.lo \
+	libchardet_la-LangGeorgianModel.lo \
 	libchardet_la-LangGermanModel.lo \
+	libchardet_la-LangGreekModel.lo \
+	libchardet_la-LangHebrewModel.lo \
+	libchardet_la-LangHungarianModel.lo \
+	libchardet_la-LangIrishModel.lo \
+	libchardet_la-LangItalianModel.lo \
+	libchardet_la-LangLatvianModel.lo \
+	libchardet_la-LangLithuanianModel.lo \
+	libchardet_la-LangMacedonianModel.lo \
+	libchardet_la-LangMalteseModel.lo \
+	libchardet_la-LangNorwegianModel.lo \
+	libchardet_la-LangPolishModel.lo \
+	libchardet_la-LangPortugueseModel.lo \
+	libchardet_la-LangRomanianModel.lo \
+	libchardet_la-LangRussianModel.lo \
+	libchardet_la-LangSerbianModel.lo \
+	libchardet_la-LangSlovakModel.lo \
+	libchardet_la-LangSloveneModel.lo \
 	libchardet_la-LangSpanishModel.lo \
+	libchardet_la-LangSwedishModel.lo \
+	libchardet_la-LangThaiModel.lo \
 	libchardet_la-LangTurkishModel.lo \
-	libchardet_la-LangVietnameseModel.lo
+	libchardet_la-LangUkrainianModel.lo \
+	libchardet_la-LangVietnameseModel.lo \
+	libchardet_la-nsJohabProber.lo
 libchardet_la_OBJECTS = $(am_libchardet_la_OBJECTS)
 binPROGRAMS_INSTALL = $(INSTALL_PROGRAM)
 PROGRAMS = $(bin_PROGRAMS)
@@ -275,21 +306,53 @@ LangHebrewModel.cpp \
 nsLatin1Prober.cpp \
 nsSJISProber.h \
 tables/JISFreq.tab \
-tables/Big5Freq.tab \
+tables/JohabFreq.tab \
 tables/EUCTWFreq.tab \
 tables/GB2312Freq.tab \
 tables/EUCKRFreq.tab \
 nsUTF8Prober.cpp \
 nsSJISProber.cpp \
-LangCyrillicModel.cpp \
 LangArabicModel.cpp \
+LangBelarusianModel.cpp \
+LangBulgarianModel.cpp \
+LangCatalanModel.cpp \
+LangCroatianModel.cpp \
+LangCzechModel.cpp \
 LangDanishModel.cpp \
+LangEnglishModel.cpp \
 LangEsperantoModel.cpp \
+LangEstonianModel.cpp \
+LangFinnishModel.cpp \
 LangFrenchModel.cpp \
+LangGeorgianModel.cpp \
 LangGermanModel.cpp \
+LangGreekModel.cpp \
+LangHebrewModel.cpp \
+LangHungarianModel.cpp \
+LangIrishModel.cpp \
+LangItalianModel.cpp \
+LangLatvianModel.cpp \
+LangLithuanianModel.cpp \
+LangMacedonianModel.cpp \
+LangMalteseModel.cpp \
+LangNorwegianModel.cpp \
+LangPolishModel.cpp \
+LangPortugueseModel.cpp \
+LangRomanianModel.cpp \
+LangRussianModel.cpp \
+LangSerbianModel.cpp \
+LangSlovakModel.cpp \
+LangSloveneModel.cpp \
 LangSpanishModel.cpp \
+LangSwedishModel.cpp \
+LangThaiModel.cpp \
 LangTurkishModel.cpp \
-LangVietnameseModel.cpp
+LangUkrainianModel.cpp \
+LangVietnameseModel.cpp \
+nsJohabProber.cpp \
+nsJohabProber.h \
+nsSBCharSetProber-generated.h \
+tables/JohabFreq.tab
 
 AM_CXXFLAGS = -Wall -Wno-non-virtual-dtor -nostdinc++ -fno-rtti -fno-exceptions
 include_HEADERS = chardet.h
@@ -400,20 +463,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/chardetor.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-CharDistribution.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-JpCntx.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangBulgarianModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangCyrillicModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangGreekModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangHebrewModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangHungarianModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangThaiModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangArabicModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangDanishModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangEsperantoModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangFrenchModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangGermanModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangSpanishModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangTurkishModel.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangVietnameseModel.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-impl.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-nsBig5Prober.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-nsCharSetProber.Plo@am__quote@
@@ -432,6 +481,44 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-nsSJISProber.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-nsUTF8Prober.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-nsUniversalDetector.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangArabicModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangBelarusianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangBulgarianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangCatalanModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangCroatianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangCzechModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangDanishModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangEnglishModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangEsperantoModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangEstonianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangFinnishModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangFrenchModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangGeorgianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangGermanModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangGreekModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangHebrewModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangHungarianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangIrishModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangItalianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangLatvianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangLithuanianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangMacedonianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangMalteseModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangNorwegianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangPolishModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangPortugueseModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangRomanianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangRussianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangSerbianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangSlovakModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangSloveneModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangSpanishModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangSwedishModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangThaiModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangTurkishModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangUkrainianModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-LangVietnameseModel.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libchardet_la-nsJohabProber.Plo@am__quote@
 
 .cpp.o:
 @am__fastdepCXX_TRUE@	$(CXXCOMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ $<
@@ -685,12 +772,181 @@ libchardet_la-nsSJISProber.lo: nsSJISProber.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-nsSJISProber.lo `test -f 'nsSJISProber.cpp' || echo '$(srcdir)/'`nsSJISProber.cpp
 
-libchardet_la-LangCyrillicModel.lo: LangCyrillicModel.cpp
-@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangCyrillicModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangCyrillicModel.Tpo -c -o libchardet_la-LangCyrillicModel.lo `test -f 'LangCyrillicModel.cpp' || echo '$(srcdir)/'`LangCyrillicModel.cpp
-@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangCyrillicModel.Tpo $(DEPDIR)/libchardet_la-LangCyrillicModel.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangCyrillicModel.cpp' object='libchardet_la-LangCyrillicModel.lo' libtool=yes @AMDEPBACKSLASH@
+libchardet_la-LangBelarusianModel.lo: LangBelarusianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangBelarusianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangBelarusianModel.Tpo -c -o libchardet_la-LangBelarusianModel.lo `test -f 'LangBelarusianModel.cpp' || echo '$(srcdir)/'`LangBelarusianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangBelarusianModel.Tpo $(DEPDIR)/libchardet_la-LangBelarusianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangBelarusianModel.cpp' object='libchardet_la-LangBelarusianModel.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangCyrillicModel.lo `test -f 'LangCyrillicModel.cpp' || echo '$(srcdir)/'`LangCyrillicModel.cpp
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangBelarusianModel.lo `test -f 'LangBelarusianModel.cpp' || echo '$(srcdir)/'`LangBelarusianModel.cpp
+
+libchardet_la-LangCatalanModel.lo: LangCatalanModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangCatalanModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangCatalanModel.Tpo -c -o libchardet_la-LangCatalanModel.lo `test -f 'LangCatalanModel.cpp' || echo '$(srcdir)/'`LangCatalanModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangCatalanModel.Tpo $(DEPDIR)/libchardet_la-LangCatalanModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangCatalanModel.cpp' object='libchardet_la-LangCatalanModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangCatalanModel.lo `test -f 'LangCatalanModel.cpp' || echo '$(srcdir)/'`LangCatalanModel.cpp
+
+libchardet_la-LangCroatianModel.lo: LangCroatianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangCroatianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangCroatianModel.Tpo -c -o libchardet_la-LangCroatianModel.lo `test -f 'LangCroatianModel.cpp' || echo '$(srcdir)/'`LangCroatianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangCroatianModel.Tpo $(DEPDIR)/libchardet_la-LangCroatianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangCroatianModel.cpp' object='libchardet_la-LangCroatianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangCroatianModel.lo `test -f 'LangCroatianModel.cpp' || echo '$(srcdir)/'`LangCroatianModel.cpp
+
+libchardet_la-LangCzechModel.lo: LangCzechModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangCzechModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangCzechModel.Tpo -c -o libchardet_la-LangCzechModel.lo `test -f 'LangCzechModel.cpp' || echo '$(srcdir)/'`LangCzechModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangCzechModel.Tpo $(DEPDIR)/libchardet_la-LangCzechModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangCzechModel.cpp' object='libchardet_la-LangCzechModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangCzechModel.lo `test -f 'LangCzechModel.cpp' || echo '$(srcdir)/'`LangCzechModel.cpp
+
+libchardet_la-LangEnglishModel.lo: LangEnglishModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangEnglishModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangEnglishModel.Tpo -c -o libchardet_la-LangEnglishModel.lo `test -f 'LangEnglishModel.cpp' || echo '$(srcdir)/'`LangEnglishModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangEnglishModel.Tpo $(DEPDIR)/libchardet_la-LangEnglishModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangEnglishModel.cpp' object='libchardet_la-LangEnglishModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangEnglishModel.lo `test -f 'LangEnglishModel.cpp' || echo '$(srcdir)/'`LangEnglishModel.cpp
+
+libchardet_la-LangEstonianModel.lo: LangEstonianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangEstonianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangEstonianModel.Tpo -c -o libchardet_la-LangEstonianModel.lo `test -f 'LangEstonianModel.cpp' || echo '$(srcdir)/'`LangEstonianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangEstonianModel.Tpo $(DEPDIR)/libchardet_la-LangEstonianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangEstonianModel.cpp' object='libchardet_la-LangEstonianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangEstonianModel.lo `test -f 'LangEstonianModel.cpp' || echo '$(srcdir)/'`LangEstonianModel.cpp
+
+libchardet_la-LangFinnishModel.lo: LangFinnishModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangFinnishModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangFinnishModel.Tpo -c -o libchardet_la-LangFinnishModel.lo `test -f 'LangFinnishModel.cpp' || echo '$(srcdir)/'`LangFinnishModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangFinnishModel.Tpo $(DEPDIR)/libchardet_la-LangFinnishModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangFinnishModel.cpp' object='libchardet_la-LangFinnishModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangFinnishModel.lo `test -f 'LangFinnishModel.cpp' || echo '$(srcdir)/'`LangFinnishModel.cpp
+
+libchardet_la-LangGeorgianModel.lo: LangGeorgianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangGeorgianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangGeorgianModel.Tpo -c -o libchardet_la-LangGeorgianModel.lo `test -f 'LangGeorgianModel.cpp' || echo '$(srcdir)/'`LangGeorgianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangGeorgianModel.Tpo $(DEPDIR)/libchardet_la-LangGeorgianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangGeorgianModel.cpp' object='libchardet_la-LangGeorgianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangGeorgianModel.lo `test -f 'LangGeorgianModel.cpp' || echo '$(srcdir)/'`LangGeorgianModel.cpp
+
+libchardet_la-LangIrishModel.lo: LangIrishModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangIrishModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangIrishModel.Tpo -c -o libchardet_la-LangIrishModel.lo `test -f 'LangIrishModel.cpp' || echo '$(srcdir)/'`LangIrishModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangIrishModel.Tpo $(DEPDIR)/libchardet_la-LangIrishModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangIrishModel.cpp' object='libchardet_la-LangIrishModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangIrishModel.lo `test -f 'LangIrishModel.cpp' || echo '$(srcdir)/'`LangIrishModel.cpp
+
+libchardet_la-LangItalianModel.lo: LangItalianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangItalianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangItalianModel.Tpo -c -o libchardet_la-LangItalianModel.lo `test -f 'LangItalianModel.cpp' || echo '$(srcdir)/'`LangItalianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangItalianModel.Tpo $(DEPDIR)/libchardet_la-LangItalianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangItalianModel.cpp' object='libchardet_la-LangItalianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangItalianModel.lo `test -f 'LangItalianModel.cpp' || echo '$(srcdir)/'`LangItalianModel.cpp
+
+libchardet_la-LangLatvianModel.lo: LangLatvianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangLatvianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangLatvianModel.Tpo -c -o libchardet_la-LangLatvianModel.lo `test -f 'LangLatvianModel.cpp' || echo '$(srcdir)/'`LangLatvianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangLatvianModel.Tpo $(DEPDIR)/libchardet_la-LangLatvianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangLatvianModel.cpp' object='libchardet_la-LangLatvianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangLatvianModel.lo `test -f 'LangLatvianModel.cpp' || echo '$(srcdir)/'`LangLatvianModel.cpp
+
+libchardet_la-LangLithuanianModel.lo: LangLithuanianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangLithuanianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangLithuanianModel.Tpo -c -o libchardet_la-LangLithuanianModel.lo `test -f 'LangLithuanianModel.cpp' || echo '$(srcdir)/'`LangLithuanianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangLithuanianModel.Tpo $(DEPDIR)/libchardet_la-LangLithuanianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangLithuanianModel.cpp' object='libchardet_la-LangLithuanianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangLithuanianModel.lo `test -f 'LangLithuanianModel.cpp' || echo '$(srcdir)/'`LangLithuanianModel.cpp
+
+libchardet_la-LangMacedonianModel.lo: LangMacedonianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangMacedonianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangMacedonianModel.Tpo -c -o libchardet_la-LangMacedonianModel.lo `test -f 'LangMacedonianModel.cpp' || echo '$(srcdir)/'`LangMacedonianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangMacedonianModel.Tpo $(DEPDIR)/libchardet_la-LangMacedonianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangMacedonianModel.cpp' object='libchardet_la-LangMacedonianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangMacedonianModel.lo `test -f 'LangMacedonianModel.cpp' || echo '$(srcdir)/'`LangMacedonianModel.cpp
+
+libchardet_la-LangMalteseModel.lo: LangMalteseModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangMalteseModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangMalteseModel.Tpo -c -o libchardet_la-LangMalteseModel.lo `test -f 'LangMalteseModel.cpp' || echo '$(srcdir)/'`LangMalteseModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangMalteseModel.Tpo $(DEPDIR)/libchardet_la-LangMalteseModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangMalteseModel.cpp' object='libchardet_la-LangMalteseModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangMalteseModel.lo `test -f 'LangMalteseModel.cpp' || echo '$(srcdir)/'`LangMalteseModel.cpp
+
+libchardet_la-LangNorwegianModel.lo: LangNorwegianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangNorwegianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangNorwegianModel.Tpo -c -o libchardet_la-LangNorwegianModel.lo `test -f 'LangNorwegianModel.cpp' || echo '$(srcdir)/'`LangNorwegianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangNorwegianModel.Tpo $(DEPDIR)/libchardet_la-LangNorwegianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangNorwegianModel.cpp' object='libchardet_la-LangNorwegianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangNorwegianModel.lo `test -f 'LangNorwegianModel.cpp' || echo '$(srcdir)/'`LangNorwegianModel.cpp
+
+libchardet_la-LangPolishModel.lo: LangPolishModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangPolishModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangPolishModel.Tpo -c -o libchardet_la-LangPolishModel.lo `test -f 'LangPolishModel.cpp' || echo '$(srcdir)/'`LangPolishModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangPolishModel.Tpo $(DEPDIR)/libchardet_la-LangPolishModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangPolishModel.cpp' object='libchardet_la-LangPolishModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangPolishModel.lo `test -f 'LangPolishModel.cpp' || echo '$(srcdir)/'`LangPolishModel.cpp
+
+libchardet_la-LangPortugueseModel.lo: LangPortugueseModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangPortugueseModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangPortugueseModel.Tpo -c -o libchardet_la-LangPortugueseModel.lo `test -f 'LangPortugueseModel.cpp' || echo '$(srcdir)/'`LangPortugueseModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangPortugueseModel.Tpo $(DEPDIR)/libchardet_la-LangPortugueseModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangPortugueseModel.cpp' object='libchardet_la-LangPortugueseModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangPortugueseModel.lo `test -f 'LangPortugueseModel.cpp' || echo '$(srcdir)/'`LangPortugueseModel.cpp
+
+libchardet_la-LangRomanianModel.lo: LangRomanianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangRomanianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangRomanianModel.Tpo -c -o libchardet_la-LangRomanianModel.lo `test -f 'LangRomanianModel.cpp' || echo '$(srcdir)/'`LangRomanianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangRomanianModel.Tpo $(DEPDIR)/libchardet_la-LangRomanianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangRomanianModel.cpp' object='libchardet_la-LangRomanianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangRomanianModel.lo `test -f 'LangRomanianModel.cpp' || echo '$(srcdir)/'`LangRomanianModel.cpp
+
+libchardet_la-LangRussianModel.lo: LangRussianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangRussianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangRussianModel.Tpo -c -o libchardet_la-LangRussianModel.lo `test -f 'LangRussianModel.cpp' || echo '$(srcdir)/'`LangRussianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangRussianModel.Tpo $(DEPDIR)/libchardet_la-LangRussianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangRussianModel.cpp' object='libchardet_la-LangRussianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangRussianModel.lo `test -f 'LangRussianModel.cpp' || echo '$(srcdir)/'`LangRussianModel.cpp
+
+libchardet_la-LangSerbianModel.lo: LangSerbianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangSerbianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangSerbianModel.Tpo -c -o libchardet_la-LangSerbianModel.lo `test -f 'LangSerbianModel.cpp' || echo '$(srcdir)/'`LangSerbianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangSerbianModel.Tpo $(DEPDIR)/libchardet_la-LangSerbianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangSerbianModel.cpp' object='libchardet_la-LangSerbianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangSerbianModel.lo `test -f 'LangSerbianModel.cpp' || echo '$(srcdir)/'`LangSerbianModel.cpp
+
+libchardet_la-LangSlovakModel.lo: LangSlovakModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangSlovakModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangSlovakModel.Tpo -c -o libchardet_la-LangSlovakModel.lo `test -f 'LangSlovakModel.cpp' || echo '$(srcdir)/'`LangSlovakModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangSlovakModel.Tpo $(DEPDIR)/libchardet_la-LangSlovakModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangSlovakModel.cpp' object='libchardet_la-LangSlovakModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangSlovakModel.lo `test -f 'LangSlovakModel.cpp' || echo '$(srcdir)/'`LangSlovakModel.cpp
+
+libchardet_la-LangSloveneModel.lo: LangSloveneModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangSloveneModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangSloveneModel.Tpo -c -o libchardet_la-LangSloveneModel.lo `test -f 'LangSloveneModel.cpp' || echo '$(srcdir)/'`LangSloveneModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangSloveneModel.Tpo $(DEPDIR)/libchardet_la-LangSloveneModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangSloveneModel.cpp' object='libchardet_la-LangSloveneModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangSloveneModel.lo `test -f 'LangSloveneModel.cpp' || echo '$(srcdir)/'`LangSloveneModel.cpp
+
+libchardet_la-LangSwedishModel.lo: LangSwedishModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangSwedishModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangSwedishModel.Tpo -c -o libchardet_la-LangSwedishModel.lo `test -f 'LangSwedishModel.cpp' || echo '$(srcdir)/'`LangSwedishModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangSwedishModel.Tpo $(DEPDIR)/libchardet_la-LangSwedishModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangSwedishModel.cpp' object='libchardet_la-LangSwedishModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangSwedishModel.lo `test -f 'LangSwedishModel.cpp' || echo '$(srcdir)/'`LangSwedishModel.cpp
+
+libchardet_la-LangUkrainianModel.lo: LangUkrainianModel.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-LangUkrainianModel.lo -MD -MP -MF $(DEPDIR)/libchardet_la-LangUkrainianModel.Tpo -c -o libchardet_la-LangUkrainianModel.lo `test -f 'LangUkrainianModel.cpp' || echo '$(srcdir)/'`LangUkrainianModel.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-LangUkrainianModel.Tpo $(DEPDIR)/libchardet_la-LangUkrainianModel.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='LangUkrainianModel.cpp' object='libchardet_la-LangUkrainianModel.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-LangUkrainianModel.lo `test -f 'LangUkrainianModel.cpp' || echo '$(srcdir)/'`LangUkrainianModel.cpp
+
+libchardet_la-nsJohabProber.lo: nsJohabProber.cpp
+@am__fastdepCXX_TRUE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT libchardet_la-nsJohabProber.lo -MD -MP -MF $(DEPDIR)/libchardet_la-nsJohabProber.Tpo -c -o libchardet_la-nsJohabProber.lo `test -f 'nsJohabProber.cpp' || echo '$(srcdir)/'`nsJohabProber.cpp
+@am__fastdepCXX_TRUE@	mv -f $(DEPDIR)/libchardet_la-nsJohabProber.Tpo $(DEPDIR)/libchardet_la-nsJohabProber.lo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	source='nsJohabProber.cpp' object='libchardet_la-nsJohabProber.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libchardet_la_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o libchardet_la-nsJohabProber.lo `test -f 'nsJohabProber.cpp' || echo '$(srcdir)/'`nsJohabProber.cpp
+
 
 mostlyclean-libtool:
 	-rm -f *.lo

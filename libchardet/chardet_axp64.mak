@@ -62,7 +62,6 @@ CLEAN :
 	-@erase "$(INTDIR)\JpCntx.obj"
 	-@erase "$(INTDIR)\LangArabicModel.obj"
 	-@erase "$(INTDIR)\LangBulgarianModel.obj"
-	-@erase "$(INTDIR)\LangCyrillicModel.obj"
 	-@erase "$(INTDIR)\LangDanishModel.obj"
 	-@erase "$(INTDIR)\LangEsperantoModel.obj"
 	-@erase "$(INTDIR)\LangFrenchModel.obj"
@@ -74,6 +73,31 @@ CLEAN :
 	-@erase "$(INTDIR)\LangThaiModel.obj"
 	-@erase "$(INTDIR)\LangTurkishModel.obj"
 	-@erase "$(INTDIR)\LangVietnameseModel.obj"
+	-@erase "$(INTDIR)\LangBelarusianModel.obj"
+	-@erase "$(INTDIR)\LangCatalanModel.obj"
+	-@erase "$(INTDIR)\LangCroatianModel.obj"
+	-@erase "$(INTDIR)\LangCzechModel.obj"
+	-@erase "$(INTDIR)\LangEnglishModel.obj"
+	-@erase "$(INTDIR)\LangEstonianModel.obj"
+	-@erase "$(INTDIR)\LangFinnishModel.obj"
+	-@erase "$(INTDIR)\LangGeorgianModel.obj"
+	-@erase "$(INTDIR)\LangIrishModel.obj"
+	-@erase "$(INTDIR)\LangItalianModel.obj"
+	-@erase "$(INTDIR)\LangLatvianModel.obj"
+	-@erase "$(INTDIR)\LangLithuanianModel.obj"
+	-@erase "$(INTDIR)\LangMacedonianModel.obj"
+	-@erase "$(INTDIR)\LangMalteseModel.obj"
+	-@erase "$(INTDIR)\LangNorwegianModel.obj"
+	-@erase "$(INTDIR)\LangPolishModel.obj"
+	-@erase "$(INTDIR)\LangPortugueseModel.obj"
+	-@erase "$(INTDIR)\LangRomanianModel.obj"
+	-@erase "$(INTDIR)\LangRussianModel.obj"
+	-@erase "$(INTDIR)\LangSerbianModel.obj"
+	-@erase "$(INTDIR)\LangSlovakModel.obj"
+	-@erase "$(INTDIR)\LangSloveneModel.obj"
+	-@erase "$(INTDIR)\LangSwedishModel.obj"
+	-@erase "$(INTDIR)\LangUkrainianModel.obj"
+	-@erase "$(INTDIR)\nsJohabProber.obj"
 	-@erase "$(INTDIR)\nsBig5Prober.obj"
 	-@erase "$(INTDIR)\nsCharSetProber.obj"
 	-@erase "$(INTDIR)\nsEscCharsetProber.obj"
@@ -133,7 +157,6 @@ LINK32_OBJS= \
 	"$(INTDIR)\JpCntx.obj" \
 	"$(INTDIR)\LangArabicModel.obj" \
 	"$(INTDIR)\LangBulgarianModel.obj" \
-	"$(INTDIR)\LangCyrillicModel.obj" \
 	"$(INTDIR)\LangDanishModel.obj" \
 	"$(INTDIR)\LangEsperantoModel.obj" \
 	"$(INTDIR)\LangFrenchModel.obj" \
@@ -145,6 +168,31 @@ LINK32_OBJS= \
 	"$(INTDIR)\LangThaiModel.obj" \
 	"$(INTDIR)\LangTurkishModel.obj" \
 	"$(INTDIR)\LangVietnameseModel.obj" \
+	"$(INTDIR)\LangBelarusianModel.obj" \
+	"$(INTDIR)\LangCatalanModel.obj" \
+	"$(INTDIR)\LangCroatianModel.obj" \
+	"$(INTDIR)\LangCzechModel.obj" \
+	"$(INTDIR)\LangEnglishModel.obj" \
+	"$(INTDIR)\LangEstonianModel.obj" \
+	"$(INTDIR)\LangFinnishModel.obj" \
+	"$(INTDIR)\LangGeorgianModel.obj" \
+	"$(INTDIR)\LangIrishModel.obj" \
+	"$(INTDIR)\LangItalianModel.obj" \
+	"$(INTDIR)\LangLatvianModel.obj" \
+	"$(INTDIR)\LangLithuanianModel.obj" \
+	"$(INTDIR)\LangMacedonianModel.obj" \
+	"$(INTDIR)\LangMalteseModel.obj" \
+	"$(INTDIR)\LangNorwegianModel.obj" \
+	"$(INTDIR)\LangPolishModel.obj" \
+	"$(INTDIR)\LangPortugueseModel.obj" \
+	"$(INTDIR)\LangRomanianModel.obj" \
+	"$(INTDIR)\LangRussianModel.obj" \
+	"$(INTDIR)\LangSerbianModel.obj" \
+	"$(INTDIR)\LangSlovakModel.obj" \
+	"$(INTDIR)\LangSloveneModel.obj" \
+	"$(INTDIR)\LangSwedishModel.obj" \
+	"$(INTDIR)\LangUkrainianModel.obj" \
+	"$(INTDIR)\nsJohabProber.obj" \
 	"$(INTDIR)\nsBig5Prober.obj" \
 	"$(INTDIR)\nsCharSetProber.obj" \
 	"$(INTDIR)\nsEscCharsetProber.obj" \
@@ -191,7 +239,6 @@ CLEAN :
 	-@erase "$(INTDIR)\JpCntx.obj"
 	-@erase "$(INTDIR)\LangArabicModel.obj"
 	-@erase "$(INTDIR)\LangBulgarianModel.obj"
-	-@erase "$(INTDIR)\LangCyrillicModel.obj"
 	-@erase "$(INTDIR)\LangDanishModel.obj"
 	-@erase "$(INTDIR)\LangEsperantoModel.obj"
 	-@erase "$(INTDIR)\LangFrenchModel.obj"
@@ -203,6 +250,31 @@ CLEAN :
 	-@erase "$(INTDIR)\LangThaiModel.obj"
 	-@erase "$(INTDIR)\LangTurkishModel.obj"
 	-@erase "$(INTDIR)\LangVietnameseModel.obj"
+	-@erase "$(INTDIR)\LangBelarusianModel.obj"
+	-@erase "$(INTDIR)\LangCatalanModel.obj"
+	-@erase "$(INTDIR)\LangCroatianModel.obj"
+	-@erase "$(INTDIR)\LangCzechModel.obj"
+	-@erase "$(INTDIR)\LangEnglishModel.obj"
+	-@erase "$(INTDIR)\LangEstonianModel.obj"
+	-@erase "$(INTDIR)\LangFinnishModel.obj"
+	-@erase "$(INTDIR)\LangGeorgianModel.obj"
+	-@erase "$(INTDIR)\LangIrishModel.obj"
+	-@erase "$(INTDIR)\LangItalianModel.obj"
+	-@erase "$(INTDIR)\LangLatvianModel.obj"
+	-@erase "$(INTDIR)\LangLithuanianModel.obj"
+	-@erase "$(INTDIR)\LangMacedonianModel.obj"
+	-@erase "$(INTDIR)\LangMalteseModel.obj"
+	-@erase "$(INTDIR)\LangNorwegianModel.obj"
+	-@erase "$(INTDIR)\LangPolishModel.obj"
+	-@erase "$(INTDIR)\LangPortugueseModel.obj"
+	-@erase "$(INTDIR)\LangRomanianModel.obj"
+	-@erase "$(INTDIR)\LangRussianModel.obj"
+	-@erase "$(INTDIR)\LangSerbianModel.obj"
+	-@erase "$(INTDIR)\LangSlovakModel.obj"
+	-@erase "$(INTDIR)\LangSloveneModel.obj"
+	-@erase "$(INTDIR)\LangSwedishModel.obj"
+	-@erase "$(INTDIR)\LangUkrainianModel.obj"
+	-@erase "$(INTDIR)\nsJohabProber.obj"
 	-@erase "$(INTDIR)\nsBig5Prober.obj"
 	-@erase "$(INTDIR)\nsCharSetProber.obj"
 	-@erase "$(INTDIR)\nsEscCharsetProber.obj"
@@ -266,7 +338,6 @@ LINK32_OBJS= \
 	"$(INTDIR)\JpCntx.obj" \
 	"$(INTDIR)\LangArabicModel.obj" \
 	"$(INTDIR)\LangBulgarianModel.obj" \
-	"$(INTDIR)\LangCyrillicModel.obj" \
 	"$(INTDIR)\LangDanishModel.obj" \
 	"$(INTDIR)\LangEsperantoModel.obj" \
 	"$(INTDIR)\LangFrenchModel.obj" \
@@ -278,6 +349,31 @@ LINK32_OBJS= \
 	"$(INTDIR)\LangThaiModel.obj" \
 	"$(INTDIR)\LangTurkishModel.obj" \
 	"$(INTDIR)\LangVietnameseModel.obj" \
+	"$(INTDIR)\LangBelarusianModel.obj" \
+	"$(INTDIR)\LangCatalanModel.obj" \
+	"$(INTDIR)\LangCroatianModel.obj" \
+	"$(INTDIR)\LangCzechModel.obj" \
+	"$(INTDIR)\LangEnglishModel.obj" \
+	"$(INTDIR)\LangEstonianModel.obj" \
+	"$(INTDIR)\LangFinnishModel.obj" \
+	"$(INTDIR)\LangGeorgianModel.obj" \
+	"$(INTDIR)\LangIrishModel.obj" \
+	"$(INTDIR)\LangItalianModel.obj" \
+	"$(INTDIR)\LangLatvianModel.obj" \
+	"$(INTDIR)\LangLithuanianModel.obj" \
+	"$(INTDIR)\LangMacedonianModel.obj" \
+	"$(INTDIR)\LangMalteseModel.obj" \
+	"$(INTDIR)\LangNorwegianModel.obj" \
+	"$(INTDIR)\LangPolishModel.obj" \
+	"$(INTDIR)\LangPortugueseModel.obj" \
+	"$(INTDIR)\LangRomanianModel.obj" \
+	"$(INTDIR)\LangRussianModel.obj" \
+	"$(INTDIR)\LangSerbianModel.obj" \
+	"$(INTDIR)\LangSlovakModel.obj" \
+	"$(INTDIR)\LangSloveneModel.obj" \
+	"$(INTDIR)\LangSwedishModel.obj" \
+	"$(INTDIR)\LangUkrainianModel.obj" \
+	"$(INTDIR)\nsJohabProber.obj" \
 	"$(INTDIR)\nsBig5Prober.obj" \
 	"$(INTDIR)\nsCharSetProber.obj" \
 	"$(INTDIR)\nsEscCharsetProber.obj" \
@@ -363,11 +459,11 @@ SOURCE=.\src\CharDistribution.cpp
 DEP_CPP_CHARD=\
 	".\src\CharDistribution.h"\
 	".\src\nscore.h"\
-	".\src\tables\Big5Freq.tab"\
 	".\src\tables\EUCKRFreq.tab"\
 	".\src\tables\EUCTWFreq.tab"\
 	".\src\tables\GB2312Freq.tab"\
 	".\src\tables\JISFreq.tab"\
+	".\src\tables\JohabFreq.tab"\
 	
 
 "$(INTDIR)\CharDistribution.obj" : $(SOURCE) $(DEP_CPP_CHARD) "$(INTDIR)"
@@ -424,21 +520,6 @@ DEP_CPP_LANGB=\
 	
 
 "$(INTDIR)\LangBulgarianModel.obj" : $(SOURCE) $(DEP_CPP_LANGB) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\src\LangCyrillicModel.cpp
-DEP_CPP_LANGC=\
-	".\src\nsCharSetProber.h"\
-	".\src\nscore.h"\
-	".\src\nsSBCharSetProber.h"\
-	
-
-"$(INTDIR)\LangCyrillicModel.obj" : $(SOURCE) $(DEP_CPP_LANGC) "$(INTDIR)"
    $(CPP) $(CPP_PROJ) $(SOURCE)
 
 
@@ -1069,6 +1150,381 @@ DEP_CPP_LANGV=\
 	
 
 "$(INTDIR)\LangVietnameseModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangBelarusianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangBelarusianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangCatalanModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangCatalanModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangCroatianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangCroatianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangCzechModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangCzechModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangEnglishModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangEnglishModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangEstonianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangEstonianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangFinnishModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangFinnishModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangGeorgianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangGeorgianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangIrishModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangIrishModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangItalianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangItalianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangLatvianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangLatvianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangLithuanianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangLithuanianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangMacedonianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangMacedonianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangMalteseModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangMalteseModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangNorwegianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangNorwegianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangPolishModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangPolishModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangPortugueseModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangPortugueseModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangRomanianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangRomanianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangRussianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangRussianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangSerbianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangSerbianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangSlovakModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangSlovakModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangSloveneModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangSloveneModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangSwedishModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangSwedishModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangUkrainianModel.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\LangUkrainianModel.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\nsJohabProber.cpp
+DEP_CPP_LANGV=\
+	".\src\nsCharSetProber.h"\
+	".\src\nscore.h"\
+	".\src\nsSBCharSetProber.h"\
+	
+
+"$(INTDIR)\nsJohabProber.obj" : $(SOURCE) $(DEP_CPP_LANGV) "$(INTDIR)"
    $(CPP) $(CPP_PROJ) $(SOURCE)
 
 

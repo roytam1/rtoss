@@ -87,8 +87,9 @@ nsProbingState nsEscCharSetProber::HandleData(const char* aBuf, PRUint32 aLen)
         codingState = mCodingSM[j]->NextState(aBuf[i]);
         if (codingState == eItsMe)
         {
+          const SMModel* model = mCodingSM[j]->GetCodingStateMachine();
           mState = eFoundIt;
-          mDetectedCharset = mCodingSM[j]->GetCodingStateMachine();
+          mDetectedCharset = model->name;
           return mState;
         }
       }

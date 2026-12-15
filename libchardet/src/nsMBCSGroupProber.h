@@ -44,10 +44,11 @@
 #include "nsEUCJPProber.h"
 #include "nsGB2312Prober.h"
 #include "nsEUCKRProber.h"
+#include "nsJohabProber.h"
 #include "nsBig5Prober.h"
 #include "nsEUCTWProber.h"
 
-#define NUM_OF_PROBERS    7
+#define NUM_OF_PROBERS    8
 
 class nsMBCSGroupProber: public nsCharSetProber {
 public:

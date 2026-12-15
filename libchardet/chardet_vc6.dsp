@@ -127,10 +127,6 @@ SOURCE=.\src\LangBulgarianModel.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\src\LangCyrillicModel.cpp
-# End Source File
-# Begin Source File
-
 SOURCE=.\src\LangDanishModel.cpp
 # End Source File
 # Begin Source File
@@ -172,6 +168,102 @@ SOURCE=.\src\LangTurkishModel.cpp
 # Begin Source File
 
 SOURCE=.\src\LangVietnameseModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangBelarusianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangCatalanModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangCroatianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangCzechModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangEnglishModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangEstonianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangFinnishModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangGeorgianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangIrishModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangItalianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangLatvianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangLithuanianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangMacedonianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangMalteseModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangNorwegianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangPolishModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangPortugueseModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangRomanianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangRussianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangSerbianModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangSlovakModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangSloveneModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangSwedishModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\LangUkrainianModel.cpp
 # End Source File
 # Begin Source File
 
@@ -251,6 +343,14 @@ SOURCE=.\src\nsHebrewProber.h
 # End Source File
 # Begin Source File
 
+SOURCE=.\src\nsJohabProber.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\nsJohabProber.h
+# End Source File
+# Begin Source File
+
 SOURCE=.\src\nsLatin1Prober.cpp
 # End Source File
 # Begin Source File
@@ -280,6 +380,10 @@ SOURCE=.\src\nsSBCharSetProber.cpp
 # Begin Source File
 
 SOURCE=.\src\nsSBCharSetProber.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\src\nsSBCharSetProber-generated.h
 # End Source File
 # Begin Source File
 

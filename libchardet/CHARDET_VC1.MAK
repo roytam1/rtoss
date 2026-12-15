@@ -51,8 +51,6 @@ RCDEFINES = $(R_RCDEFINES32)
 SBRS = CHARDISTRIBUTION.SBR \
 		JPCNTX.SBR \
 		LANGBULGARIANMODEL.SBR \
-		LANGCYRILLICMODEL.SBR \
-		LANGGREEKMODEL.SBR \
 		LANGHEBREWMODEL.SBR \
 		LANGHUNGARIANMODEL.SBR \
 		LANGTHAIMODEL.SBR \
@@ -81,14 +79,40 @@ SBRS = CHARDISTRIBUTION.SBR \
 		LANGGERMANMODEL.SBR \
 		LANGSPANISHMODEL.SBR \
 		LANGTURKISHMODEL.SBR \
-		LANGVIETNAMESEMODEL.SBR
+		LANGVIETNAMESEMODEL.SBR \
+		LANGBELARUSIANMODEL.SBR \
+		LANGCATALANMODEL.SBR \
+		LANGCROATIANMODEL.SBR \
+		LANGCZECHMODEL.SBR \
+		LANGENGLISHMODEL.SBR \
+		LANGESTONIANMODEL.SBR \
+		LANGFINNISHMODEL.SBR \
+		LANGGEORGIANMODEL.SBR \
+		LANGIRISHMODEL.SBR \
+		LANGITALIANMODEL.SBR \
+		LANGLATVIANMODEL.SBR \
+		LANGLITHUANIANMODEL.SBR \
+		LANGMACEDONIANMODEL.SBR \
+		LANGMALTESEMODEL.SBR \
+		LANGNORWEGIANMODEL.SBR \
+		LANGPOLISHMODEL.SBR \
+		LANGPORTUGUESEMODEL.SBR \
+		LANGROMANIANMODEL.SBR \
+		LANGRUSSIANMODEL.SBR \
+		LANGSERBIANMODEL.SBR \
+		LANGSLOVAKMODEL.SBR \
+		LANGSLOVENEMODEL.SBR \
+		LANGSWEDISHMODEL.SBR \
+		LANGUKRAINIANMODEL.SBR \
+		NSJOHABPROBER.SBR \
+		LANGGREEKMODEL.SBR
 
 
 CHARDISTRIBUTION_DEP =  \
 	c:\chardet\src\chardistribution.h \
 	c:\chardet\src\nscore.h \
 	C:\CHARDET\src\tables\jisfreq.tab \
-	C:\CHARDET\src\tables\big5freq.tab \
+	C:\CHARDET\src\tables\johabfreq.tab \
 	C:\CHARDET\src\tables\euckrfreq.tab \
 	C:\CHARDET\src\tables\euctwfreq.tab \
 	C:\CHARDET\src\tables\gb2312freq.tab
@@ -102,46 +126,35 @@ JPCNTX_DEP =  \
 LANGBULGARIANMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
-
-
-LANGCYRILLICMODEL_DEP =  \
-	c:\chardet\src\nssbcharsetprober.h \
-	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
-
-
-LANGGREEKMODEL_DEP =  \
-	c:\chardet\src\nssbcharsetprober.h \
-	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGHEBREWMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGHUNGARIANMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGTHAIMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 NSBIG5PROBER_DEP =  \
 	c:\chardet\src\nsbig5prober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h \
-	c:\chardet\src\nscodingstatemachine.h \
-	c:\chardet\src\nspkgint.h \
-	c:\chardet\src\chardistribution.h
+	c:\chardet\src\nscore.h
 
 
 NSCHARSETPROBER_DEP =  \
@@ -206,7 +219,8 @@ NSHEBREWPROBER_DEP =  \
 	c:\chardet\src\nshebrewprober.h \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 NSLATIN1PROBER_DEP =  \
@@ -229,6 +243,7 @@ NSMBCSGROUPPROBER_DEP =  \
 	c:\chardet\src\nseucjpprober.h \
 	c:\chardet\src\nsgb2312prober.h \
 	c:\chardet\src\nseuckrprober.h \
+	c:\chardet\src\nsjohabprober.h \
 	c:\chardet\src\nsbig5prober.h \
 	c:\chardet\src\nseuctwprober.h \
 	c:\chardet\src\nsuniversaldetector.h
@@ -243,7 +258,8 @@ NSMBCSSM_DEP =  \
 NSSBCHARSETPROBER_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 NSSBCSGROUPPROBER_DEP =  \
@@ -251,6 +267,7 @@ NSSBCSGROUPPROBER_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
 	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h \
 	c:\chardet\src\nssbcsgroupprober.h \
 	c:\chardet\src\nshebrewprober.h
 
@@ -279,6 +296,7 @@ NSUNIVERSALDETECTOR_DEP =  \
 	c:\chardet\src\nseucjpprober.h \
 	c:\chardet\src\nsgb2312prober.h \
 	c:\chardet\src\nseuckrprober.h \
+	c:\chardet\src\nsjohabprober.h \
 	c:\chardet\src\nsbig5prober.h \
 	c:\chardet\src\nseuctwprober.h \
 	c:\chardet\src\nssbcsgroupprober.h \
@@ -303,49 +321,241 @@ IMPL_DEP =  \
 LANGARABICMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGDANISHMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGESPERANTOMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGFRENCHMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGGERMANMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGSPANISHMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGTURKISHMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 LANGVIETNAMESEMODEL_DEP =  \
 	c:\chardet\src\nssbcharsetprober.h \
 	c:\chardet\src\nscharsetprober.h \
-	c:\chardet\src\nscore.h
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGBELARUSIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGCATALANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGCROATIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGCZECHMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGENGLISHMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGESTONIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGFINNISHMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGGEORGIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGIRISHMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGITALIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGLATVIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGLITHUANIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGMACEDONIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGMALTESEMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGNORWEGIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGPOLISHMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGPORTUGUESEMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGROMANIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGRUSSIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGSERBIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGSLOVAKMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGSLOVENEMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGSWEDISHMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+LANGUKRAINIANMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
+
+
+NSJOHABPROBER_DEP =  \
+	c:\chardet\src\nsjohabprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nscodingstatemachine.h \
+	c:\chardet\src\nspkgint.h \
+	c:\chardet\src\chardistribution.h
+
+
+LANGGREEKMODEL_DEP =  \
+	c:\chardet\src\nssbcharsetprober.h \
+	c:\chardet\src\nscharsetprober.h \
+	c:\chardet\src\nscore.h \
+	c:\chardet\src\nssbcharsetprober-generated.h
 
 
 all:	$(PROJ).DLL
@@ -358,12 +568,6 @@ JPCNTX.OBJ:	SRC\JPCNTX.CPP $(JPCNTX_DEP)
 
 LANGBULGARIANMODEL.OBJ:	SRC\LANGBULGARIANMODEL.CPP $(LANGBULGARIANMODEL_DEP)
 	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGBULGARIANMODEL.CPP
-
-LANGCYRILLICMODEL.OBJ:	SRC\LANGCYRILLICMODEL.CPP $(LANGCYRILLICMODEL_DEP)
-	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGCYRILLICMODEL.CPP
-
-LANGGREEKMODEL.OBJ:	SRC\LANGGREEKMODEL.CPP $(LANGGREEKMODEL_DEP)
-	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGGREEKMODEL.CPP
 
 LANGHEBREWMODEL.OBJ:	SRC\LANGHEBREWMODEL.CPP $(LANGHEBREWMODEL_DEP)
 	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGHEBREWMODEL.CPP
@@ -452,21 +656,103 @@ LANGTURKISHMODEL.OBJ:	SRC\LANGTURKISHMODEL.CPP $(LANGTURKISHMODEL_DEP)
 LANGVIETNAMESEMODEL.OBJ:	SRC\LANGVIETNAMESEMODEL.CPP $(LANGVIETNAMESEMODEL_DEP)
 	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGVIETNAMESEMODEL.CPP
 
+LANGBELARUSIANMODEL.OBJ:	SRC\LANGBELARUSIANMODEL.CPP $(LANGBELARUSIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGBELARUSIANMODEL.CPP
 
-$(PROJ).DLL:	CHARDISTRIBUTION.OBJ JPCNTX.OBJ LANGBULGARIANMODEL.OBJ LANGCYRILLICMODEL.OBJ \
-	LANGGREEKMODEL.OBJ LANGHEBREWMODEL.OBJ LANGHUNGARIANMODEL.OBJ LANGTHAIMODEL.OBJ NSBIG5PROBER.OBJ \
-	NSCHARSETPROBER.OBJ NSESCCHARSETPROBER.OBJ NSESCSM.OBJ NSEUCJPPROBER.OBJ NSEUCKRPROBER.OBJ \
-	NSEUCTWPROBER.OBJ NSGB2312PROBER.OBJ NSHEBREWPROBER.OBJ NSLATIN1PROBER.OBJ NSMBCSGROUPPROBER.OBJ \
-	NSMBCSSM.OBJ NSSBCHARSETPROBER.OBJ NSSBCSGROUPPROBER.OBJ NSSJISPROBER.OBJ NSUNIVERSALDETECTOR.OBJ \
-	NSUTF8PROBER.OBJ IMPL.OBJ LANGARABICMODEL.OBJ LANGDANISHMODEL.OBJ LANGESPERANTOMODEL.OBJ \
-	LANGFRENCHMODEL.OBJ LANGGERMANMODEL.OBJ LANGSPANISHMODEL.OBJ LANGTURKISHMODEL.OBJ \
-	LANGVIETNAMESEMODEL.OBJ $(OBJS_EXT) $(LIBS_EXT)
+LANGCATALANMODEL.OBJ:	SRC\LANGCATALANMODEL.CPP $(LANGCATALANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGCATALANMODEL.CPP
+
+LANGCROATIANMODEL.OBJ:	SRC\LANGCROATIANMODEL.CPP $(LANGCROATIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGCROATIANMODEL.CPP
+
+LANGCZECHMODEL.OBJ:	SRC\LANGCZECHMODEL.CPP $(LANGCZECHMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGCZECHMODEL.CPP
+
+LANGENGLISHMODEL.OBJ:	SRC\LANGENGLISHMODEL.CPP $(LANGENGLISHMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGENGLISHMODEL.CPP
+
+LANGESTONIANMODEL.OBJ:	SRC\LANGESTONIANMODEL.CPP $(LANGESTONIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGESTONIANMODEL.CPP
+
+LANGFINNISHMODEL.OBJ:	SRC\LANGFINNISHMODEL.CPP $(LANGFINNISHMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGFINNISHMODEL.CPP
+
+LANGGEORGIANMODEL.OBJ:	SRC\LANGGEORGIANMODEL.CPP $(LANGGEORGIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGGEORGIANMODEL.CPP
+
+LANGIRISHMODEL.OBJ:	SRC\LANGIRISHMODEL.CPP $(LANGIRISHMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGIRISHMODEL.CPP
+
+LANGITALIANMODEL.OBJ:	SRC\LANGITALIANMODEL.CPP $(LANGITALIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGITALIANMODEL.CPP
+
+LANGLATVIANMODEL.OBJ:	SRC\LANGLATVIANMODEL.CPP $(LANGLATVIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGLATVIANMODEL.CPP
+
+LANGLITHUANIANMODEL.OBJ:	SRC\LANGLITHUANIANMODEL.CPP $(LANGLITHUANIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGLITHUANIANMODEL.CPP
+
+LANGMACEDONIANMODEL.OBJ:	SRC\LANGMACEDONIANMODEL.CPP $(LANGMACEDONIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGMACEDONIANMODEL.CPP
+
+LANGMALTESEMODEL.OBJ:	SRC\LANGMALTESEMODEL.CPP $(LANGMALTESEMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGMALTESEMODEL.CPP
+
+LANGNORWEGIANMODEL.OBJ:	SRC\LANGNORWEGIANMODEL.CPP $(LANGNORWEGIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGNORWEGIANMODEL.CPP
+
+LANGPOLISHMODEL.OBJ:	SRC\LANGPOLISHMODEL.CPP $(LANGPOLISHMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGPOLISHMODEL.CPP
+
+LANGPORTUGUESEMODEL.OBJ:	SRC\LANGPORTUGUESEMODEL.CPP $(LANGPORTUGUESEMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGPORTUGUESEMODEL.CPP
+
+LANGROMANIANMODEL.OBJ:	SRC\LANGROMANIANMODEL.CPP $(LANGROMANIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGROMANIANMODEL.CPP
+
+LANGRUSSIANMODEL.OBJ:	SRC\LANGRUSSIANMODEL.CPP $(LANGRUSSIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGRUSSIANMODEL.CPP
+
+LANGSERBIANMODEL.OBJ:	SRC\LANGSERBIANMODEL.CPP $(LANGSERBIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGSERBIANMODEL.CPP
+
+LANGSLOVAKMODEL.OBJ:	SRC\LANGSLOVAKMODEL.CPP $(LANGSLOVAKMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGSLOVAKMODEL.CPP
+
+LANGSLOVENEMODEL.OBJ:	SRC\LANGSLOVENEMODEL.CPP $(LANGSLOVENEMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGSLOVENEMODEL.CPP
+
+LANGSWEDISHMODEL.OBJ:	SRC\LANGSWEDISHMODEL.CPP $(LANGSWEDISHMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGSWEDISHMODEL.CPP
+
+LANGUKRAINIANMODEL.OBJ:	SRC\LANGUKRAINIANMODEL.CPP $(LANGUKRAINIANMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGUKRAINIANMODEL.CPP
+
+NSJOHABPROBER.OBJ:	SRC\NSJOHABPROBER.CPP $(NSJOHABPROBER_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\NSJOHABPROBER.CPP
+
+LANGGREEKMODEL.OBJ:	SRC\LANGGREEKMODEL.CPP $(LANGGREEKMODEL_DEP)
+	$(CPP) $(CFLAGS) $(CPPUSEPCHFLAG) /c SRC\LANGGREEKMODEL.CPP
+
+
+$(PROJ).DLL:	CHARDISTRIBUTION.OBJ JPCNTX.OBJ LANGBULGARIANMODEL.OBJ LANGHEBREWMODEL.OBJ \
+	LANGHUNGARIANMODEL.OBJ LANGTHAIMODEL.OBJ NSBIG5PROBER.OBJ NSCHARSETPROBER.OBJ NSESCCHARSETPROBER.OBJ \
+	NSESCSM.OBJ NSEUCJPPROBER.OBJ NSEUCKRPROBER.OBJ NSEUCTWPROBER.OBJ NSGB2312PROBER.OBJ \
+	NSHEBREWPROBER.OBJ NSLATIN1PROBER.OBJ NSMBCSGROUPPROBER.OBJ NSMBCSSM.OBJ NSSBCHARSETPROBER.OBJ \
+	NSSBCSGROUPPROBER.OBJ NSSJISPROBER.OBJ NSUNIVERSALDETECTOR.OBJ NSUTF8PROBER.OBJ IMPL.OBJ \
+	LANGARABICMODEL.OBJ LANGDANISHMODEL.OBJ LANGESPERANTOMODEL.OBJ LANGFRENCHMODEL.OBJ \
+	LANGGERMANMODEL.OBJ LANGSPANISHMODEL.OBJ LANGTURKISHMODEL.OBJ LANGVIETNAMESEMODEL.OBJ \
+	LANGBELARUSIANMODEL.OBJ LANGCATALANMODEL.OBJ LANGCROATIANMODEL.OBJ LANGCZECHMODEL.OBJ \
+	LANGENGLISHMODEL.OBJ LANGESTONIANMODEL.OBJ LANGFINNISHMODEL.OBJ LANGGEORGIANMODEL.OBJ \
+	LANGIRISHMODEL.OBJ LANGITALIANMODEL.OBJ LANGLATVIANMODEL.OBJ LANGLITHUANIANMODEL.OBJ \
+	LANGMACEDONIANMODEL.OBJ LANGMALTESEMODEL.OBJ LANGNORWEGIANMODEL.OBJ LANGPOLISHMODEL.OBJ \
+	LANGPORTUGUESEMODEL.OBJ LANGROMANIANMODEL.OBJ LANGRUSSIANMODEL.OBJ LANGSERBIANMODEL.OBJ \
+	LANGSLOVAKMODEL.OBJ LANGSLOVENEMODEL.OBJ LANGSWEDISHMODEL.OBJ LANGUKRAINIANMODEL.OBJ \
+	NSJOHABPROBER.OBJ LANGGREEKMODEL.OBJ $(OBJS_EXT) $(LIBS_EXT)
 	echo >NUL @<<$(PROJ).CRF
 CHARDISTRIBUTION.OBJ 
 JPCNTX.OBJ 
 LANGBULGARIANMODEL.OBJ 
-LANGCYRILLICMODEL.OBJ 
-LANGGREEKMODEL.OBJ 
 LANGHEBREWMODEL.OBJ 
 LANGHUNGARIANMODEL.OBJ 
 LANGTHAIMODEL.OBJ 
@@ -496,6 +782,32 @@ LANGGERMANMODEL.OBJ
 LANGSPANISHMODEL.OBJ 
 LANGTURKISHMODEL.OBJ 
 LANGVIETNAMESEMODEL.OBJ 
+LANGBELARUSIANMODEL.OBJ 
+LANGCATALANMODEL.OBJ 
+LANGCROATIANMODEL.OBJ 
+LANGCZECHMODEL.OBJ 
+LANGENGLISHMODEL.OBJ 
+LANGESTONIANMODEL.OBJ 
+LANGFINNISHMODEL.OBJ 
+LANGGEORGIANMODEL.OBJ 
+LANGIRISHMODEL.OBJ 
+LANGITALIANMODEL.OBJ 
+LANGLATVIANMODEL.OBJ 
+LANGLITHUANIANMODEL.OBJ 
+LANGMACEDONIANMODEL.OBJ 
+LANGMALTESEMODEL.OBJ 
+LANGNORWEGIANMODEL.OBJ 
+LANGPOLISHMODEL.OBJ 
+LANGPORTUGUESEMODEL.OBJ 
+LANGROMANIANMODEL.OBJ 
+LANGRUSSIANMODEL.OBJ 
+LANGSERBIANMODEL.OBJ 
+LANGSLOVAKMODEL.OBJ 
+LANGSLOVENEMODEL.OBJ 
+LANGSWEDISHMODEL.OBJ 
+LANGUKRAINIANMODEL.OBJ 
+NSJOHABPROBER.OBJ 
+LANGGREEKMODEL.OBJ 
 $(OBJS_EXT)
 -DLL -OUT:$(PROJ).DLL
 $(MAPFILE_OPTION)

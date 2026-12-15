@@ -66,20 +66,24 @@
 
 typedef struct
 {
-  unsigned char *charToOrderMap;    // [256] table use to find a char's order
-  char *precedenceMatrix;           // [SAMPLE_SIZE][SAMPLE_SIZE]; table to find a 2-char sequence's frequency
-  int freqCharCount;                // The count of frequent characters.
-  float  mTypicalPositiveRatio;     // = freqSeqs / totalSeqs 
+  /* [256] table mapping codepoints to character orders. */
+  const unsigned char* charToOrderMap;
+  /* freqCharCount x freqCharCount table of 2-char sequence's frequencies. */
+  const PRUint8* precedenceMatrix;
+  /* The count of frequent characters. */
+  int freqCharCount;
+  float  mTypicalPositiveRatio;     // = freqSeqs / totalSeqs
   PRBool keepEnglishLetter;         // says if this script contains English characters (not implemented)
   const char* charsetName;
+  const char* langName;
 } SequenceModel;
 
 
 class nsSingleByteCharSetProber : public nsCharSetProber{
 public:
-  nsSingleByteCharSetProber(SequenceModel *model) 
+  nsSingleByteCharSetProber(const SequenceModel *model)
     :mModel(model), mReversed(PR_FALSE), mNameProber(0) { Reset(); }
-  nsSingleByteCharSetProber(SequenceModel *model, PRBool reversed, nsCharSetProber* nameProber)
+  nsSingleByteCharSetProber(const SequenceModel *model, PRBool reversed, nsCharSetProber* nameProber)
     :mModel(model), mReversed(reversed), mNameProber(nameProber) { Reset(); }
 
   virtual const char* GetCharSetName();
@@ -102,7 +106,7 @@ public:
 
 protected:
   nsProbingState mState;
-  const SequenceModel *mModel;
+  const SequenceModel* const mModel;
   const PRBool mReversed; // PR_TRUE if we need to reverse every pair in the model lookup
 
   //char order of last character
@@ -115,45 +119,13 @@ protected:
   PRUint32 mCtrlChar;
   //characters that fall in our sampling range
   PRUint32 mFreqChar;
-  
+  PRUint32 mOutChar;
+
   // Optional auxiliary prober for name decision. created and destroyed by the GroupProber
   nsCharSetProber* mNameProber; 
 
 };
 
-extern SequenceModel Koi8r_CyrillicModel;
-extern SequenceModel Win1251_CyrillicModel;
-extern SequenceModel Latin5_CyrillicModel;
-extern SequenceModel MacCyrillicModel;
-extern SequenceModel Ibm866_CyrillicModel;
-extern SequenceModel Ibm855_CyrillicModel;
-extern SequenceModel Latin7_GreekModel;
-extern SequenceModel Win1253_GreekModel;
-extern SequenceModel Latin5_BulgarianModel;
-extern SequenceModel Win1251_BulgarianModel;
-extern SequenceModel Latin2_HungarianModel;
-extern SequenceModel Win1250_HungarianModel;
-extern SequenceModel TIS620_ThaiModel;
-extern SequenceModel Latin11_ThaiModel;
-extern SequenceModel Win1255_HebrewModel;
-extern SequenceModel Latin6_ArabicModel;
-extern SequenceModel Windows1256_ArabicModel;
-extern SequenceModel Latin1_DanishModel;
-extern SequenceModel Latin15_DanishModel;
-extern SequenceModel Windows1252_DanishModel;
-extern SequenceModel Latin3_EsperantoModel;
-extern SequenceModel Latin1_FrenchModel;
-extern SequenceModel Latin15_FrenchModel;
-extern SequenceModel Windows1252_FrenchModel;
-extern SequenceModel Latin1_GermanModel;
-extern SequenceModel Windows1252_GermanModel;
-extern SequenceModel Latin1_SpanishModel;
-extern SequenceModel Latin15_SpanishModel;
-extern SequenceModel Windows1252_SpanishModel;
-extern SequenceModel Latin3_TurkishModel;
-extern SequenceModel Latin9_TurkishModel;
-extern SequenceModel Viscii_VietnameseModel;
-extern SequenceModel Windows1258_VietnameseModel;
+#include "nsSBCharSetProber-generated.h"
 
 #endif /* nsSingleByteCharSetProber_h__ */
-

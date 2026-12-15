@@ -48,27 +48,44 @@ nsProbingState nsSingleByteCharSetProber::HandleData(const char* aBuf, PRUint32 
   {
     order = mModel->charToOrderMap[(unsigned char)aBuf[i]];
 
-    if (order < SYMBOL_CAT_ORDER)
-      mTotalChar++;
-    else if (order == ILL)
+    mTotalChar++;
+    if (order == ILL)
     {
+      /* When encountering an illegal codepoint, no need
+       * to continue analyzing data. */
       mState = eNotMe;
       break;
     }
     else if (order == CTR)
-      mCtrlChar++;
-
-    if (order < mModel->freqCharCount)
     {
-        mFreqChar++;
+      mCtrlChar++;
+    }
+    else if (order < mModel->freqCharCount)
+    {
+      mFreqChar++;
 
       if (mLastOrder < mModel->freqCharCount)
       {
         mTotalSeqs++;
         if (!mReversed)
-          ++(mSeqCounters[(int)mModel->precedenceMatrix[mLastOrder*mModel->freqCharCount+order]]);
+          ++(mSeqCounters[mModel->precedenceMatrix[mLastOrder*mModel->freqCharCount+order]]);
         else // reverse the order of the letters in the lookup
-          ++(mSeqCounters[(int)mModel->precedenceMatrix[order*mModel->freqCharCount+mLastOrder]]);
+          ++(mSeqCounters[mModel->precedenceMatrix[order*mModel->freqCharCount+mLastOrder]]);
+      }
+      else if (mLastOrder < SYMBOL_CAT_ORDER)
+      {
+        mSeqCounters[NEGATIVE_CAT]++;
+        mTotalSeqs++;
+      }
+    }
+    else if (order < SYMBOL_CAT_ORDER)
+    {
+      mOutChar++;
+
+      if (mLastOrder < SYMBOL_CAT_ORDER)
+      {
+        mTotalSeqs++;
+        mSeqCounters[NEGATIVE_CAT]++;
       }
     }
     mLastOrder = order;
@@ -87,7 +104,7 @@ nsProbingState nsSingleByteCharSetProber::HandleData(const char* aBuf, PRUint32 
   return mState;
 }
 
-void  nsSingleByteCharSetProber::Reset(void)
+void nsSingleByteCharSetProber::Reset(void)
 {
   mState = eDetecting;
   mLastOrder = 255;
@@ -96,7 +113,8 @@ void  nsSingleByteCharSetProber::Reset(void)
   mTotalSeqs = 0;
   mTotalChar = 0;
   mCtrlChar  = 0;
-  mFreqChar = 0;
+  mFreqChar  = 0;
+  mOutChar   = 0;
 }
 
 //#define NEGATIVE_APPROACH 1
@@ -111,11 +129,18 @@ float nsSingleByteCharSetProber::GetConfidence(void)
 #else  //POSITIVE_APPROACH
   float r;
 
+  if (mState == eNotMe || mTotalChar == 0)
+    return (float)0.01;
+
   if (mTotalSeqs > 0) {
-    r = ((float)1.0) * mSeqCounters[POSITIVE_CAT] / mTotalSeqs / mModel->mTypicalPositiveRatio;
-    r = r * (mSeqCounters[POSITIVE_CAT] + (float) mSeqCounters[PROBABLE_CAT] / 4) / mTotalChar;
-    r = r * (mTotalChar-mCtrlChar) / mTotalChar;
+    float positiveSeqs = (float)mSeqCounters[POSITIVE_CAT];
+    float probableSeqs = (float)mSeqCounters[PROBABLE_CAT];
+    float negativeSeqs = (float)mSeqCounters[NEGATIVE_CAT];
+
+    r = (positiveSeqs + probableSeqs / 4 - negativeSeqs * 4) / mTotalSeqs / mModel->mTypicalPositiveRatio;
+    r = r * (mTotalChar - mOutChar - mCtrlChar) / mTotalChar;
     r = r * mFreqChar / mTotalChar;
+
     if (r >= (float)1.00)
       r = (float)0.99;
     return r;
@@ -124,7 +149,7 @@ float nsSingleByteCharSetProber::GetConfidence(void)
 #endif
 }
 
-const char* nsSingleByteCharSetProber::GetCharSetName() 
+const char* nsSingleByteCharSetProber::GetCharSetName()
 {
   if (!mNameProber)
     return mModel->charsetName;

@@ -71,7 +71,6 @@ BSC32_SBRS= \
 	$(INTDIR)/nsLatin1Prober.sbr \
 	$(INTDIR)/impl.sbr \
 	$(INTDIR)/JpCntx.sbr \
-	$(INTDIR)/LangCyrillicModel.sbr \
 	$(INTDIR)/LangHungarianModel.sbr \
 	$(INTDIR)/LangGreekModel.sbr \
 	$(INTDIR)/nsHebrewProber.sbr \
@@ -96,6 +95,31 @@ BSC32_SBRS= \
 	$(INTDIR)/LangTurkishModel.sbr \
 	$(INTDIR)/LangGermanModel.sbr \
 	$(INTDIR)/LangVietnameseModel.sbr \
+	$(INTDIR)/LangBelarusianModel.sbr \
+	$(INTDIR)/LangCatalanModel.sbr \
+	$(INTDIR)/LangCroatianModel.sbr \
+	$(INTDIR)/LangCzechModel.sbr \
+	$(INTDIR)/LangEnglishModel.sbr \
+	$(INTDIR)/LangEstonianModel.sbr \
+	$(INTDIR)/LangFinnishModel.sbr \
+	$(INTDIR)/LangGeorgianModel.sbr \
+	$(INTDIR)/LangIrishModel.sbr \
+	$(INTDIR)/LangItalianModel.sbr \
+	$(INTDIR)/LangLatvianModel.sbr \
+	$(INTDIR)/LangLithuanianModel.sbr \
+	$(INTDIR)/LangMacedonianModel.sbr \
+	$(INTDIR)/LangMalteseModel.sbr \
+	$(INTDIR)/LangNorwegianModel.sbr \
+	$(INTDIR)/LangPolishModel.sbr \
+	$(INTDIR)/LangPortugueseModel.sbr \
+	$(INTDIR)/LangRomanianModel.sbr \
+	$(INTDIR)/LangRussianModel.sbr \
+	$(INTDIR)/LangSerbianModel.sbr \
+	$(INTDIR)/LangSlovakModel.sbr \
+	$(INTDIR)/LangSloveneModel.sbr \
+	$(INTDIR)/LangSwedishModel.sbr \
+	$(INTDIR)/LangUkrainianModel.sbr \
+	$(INTDIR)/nsJohabProber.sbr \
 	$(INTDIR)/LangArabicModel.sbr \
 	$(INTDIR)/LangFrenchModel.sbr
 
@@ -121,7 +145,6 @@ LINK32_OBJS= \
 	$(INTDIR)/nsLatin1Prober.obj \
 	$(INTDIR)/impl.obj \
 	$(INTDIR)/JpCntx.obj \
-	$(INTDIR)/LangCyrillicModel.obj \
 	$(INTDIR)/LangHungarianModel.obj \
 	$(INTDIR)/LangGreekModel.obj \
 	$(INTDIR)/nsHebrewProber.obj \
@@ -146,6 +169,31 @@ LINK32_OBJS= \
 	$(INTDIR)/LangTurkishModel.obj \
 	$(INTDIR)/LangGermanModel.obj \
 	$(INTDIR)/LangVietnameseModel.obj \
+	$(INTDIR)/LangBelarusianModel.obj \
+	$(INTDIR)/LangCatalanModel.obj \
+	$(INTDIR)/LangCroatianModel.obj \
+	$(INTDIR)/LangCzechModel.obj \
+	$(INTDIR)/LangEnglishModel.obj \
+	$(INTDIR)/LangEstonianModel.obj \
+	$(INTDIR)/LangFinnishModel.obj \
+	$(INTDIR)/LangGeorgianModel.obj \
+	$(INTDIR)/LangIrishModel.obj \
+	$(INTDIR)/LangItalianModel.obj \
+	$(INTDIR)/LangLatvianModel.obj \
+	$(INTDIR)/LangLithuanianModel.obj \
+	$(INTDIR)/LangMacedonianModel.obj \
+	$(INTDIR)/LangMalteseModel.obj \
+	$(INTDIR)/LangNorwegianModel.obj \
+	$(INTDIR)/LangPolishModel.obj \
+	$(INTDIR)/LangPortugueseModel.obj \
+	$(INTDIR)/LangRomanianModel.obj \
+	$(INTDIR)/LangRussianModel.obj \
+	$(INTDIR)/LangSerbianModel.obj \
+	$(INTDIR)/LangSlovakModel.obj \
+	$(INTDIR)/LangSloveneModel.obj \
+	$(INTDIR)/LangSwedishModel.obj \
+	$(INTDIR)/LangUkrainianModel.obj \
+	$(INTDIR)/nsJohabProber.obj \
 	$(INTDIR)/LangArabicModel.obj \
 	$(INTDIR)/LangFrenchModel.obj
 
@@ -195,7 +243,6 @@ BSC32_SBRS= \
 	$(INTDIR)/nsLatin1Prober.sbr \
 	$(INTDIR)/impl.sbr \
 	$(INTDIR)/JpCntx.sbr \
-	$(INTDIR)/LangCyrillicModel.sbr \
 	$(INTDIR)/LangHungarianModel.sbr \
 	$(INTDIR)/LangGreekModel.sbr \
 	$(INTDIR)/nsHebrewProber.sbr \
@@ -220,6 +267,31 @@ BSC32_SBRS= \
 	$(INTDIR)/LangTurkishModel.sbr \
 	$(INTDIR)/LangGermanModel.sbr \
 	$(INTDIR)/LangVietnameseModel.sbr \
+	$(INTDIR)/LangBelarusianModel.sbr \
+	$(INTDIR)/LangCatalanModel.sbr \
+	$(INTDIR)/LangCroatianModel.sbr \
+	$(INTDIR)/LangCzechModel.sbr \
+	$(INTDIR)/LangEnglishModel.sbr \
+	$(INTDIR)/LangEstonianModel.sbr \
+	$(INTDIR)/LangFinnishModel.sbr \
+	$(INTDIR)/LangGeorgianModel.sbr \
+	$(INTDIR)/LangIrishModel.sbr \
+	$(INTDIR)/LangItalianModel.sbr \
+	$(INTDIR)/LangLatvianModel.sbr \
+	$(INTDIR)/LangLithuanianModel.sbr \
+	$(INTDIR)/LangMacedonianModel.sbr \
+	$(INTDIR)/LangMalteseModel.sbr \
+	$(INTDIR)/LangNorwegianModel.sbr \
+	$(INTDIR)/LangPolishModel.sbr \
+	$(INTDIR)/LangPortugueseModel.sbr \
+	$(INTDIR)/LangRomanianModel.sbr \
+	$(INTDIR)/LangRussianModel.sbr \
+	$(INTDIR)/LangSerbianModel.sbr \
+	$(INTDIR)/LangSlovakModel.sbr \
+	$(INTDIR)/LangSloveneModel.sbr \
+	$(INTDIR)/LangSwedishModel.sbr \
+	$(INTDIR)/LangUkrainianModel.sbr \
+	$(INTDIR)/nsJohabProber.sbr \
 	$(INTDIR)/LangArabicModel.sbr \
 	$(INTDIR)/LangFrenchModel.sbr
 
@@ -246,7 +318,6 @@ LINK32_OBJS= \
 	$(INTDIR)/nsLatin1Prober.obj \
 	$(INTDIR)/impl.obj \
 	$(INTDIR)/JpCntx.obj \
-	$(INTDIR)/LangCyrillicModel.obj \
 	$(INTDIR)/LangHungarianModel.obj \
 	$(INTDIR)/LangGreekModel.obj \
 	$(INTDIR)/nsHebrewProber.obj \
@@ -271,6 +342,31 @@ LINK32_OBJS= \
 	$(INTDIR)/LangTurkishModel.obj \
 	$(INTDIR)/LangGermanModel.obj \
 	$(INTDIR)/LangVietnameseModel.obj \
+	$(INTDIR)/LangBelarusianModel.obj \
+	$(INTDIR)/LangCatalanModel.obj \
+	$(INTDIR)/LangCroatianModel.obj \
+	$(INTDIR)/LangCzechModel.obj \
+	$(INTDIR)/LangEnglishModel.obj \
+	$(INTDIR)/LangEstonianModel.obj \
+	$(INTDIR)/LangFinnishModel.obj \
+	$(INTDIR)/LangGeorgianModel.obj \
+	$(INTDIR)/LangIrishModel.obj \
+	$(INTDIR)/LangItalianModel.obj \
+	$(INTDIR)/LangLatvianModel.obj \
+	$(INTDIR)/LangLithuanianModel.obj \
+	$(INTDIR)/LangMacedonianModel.obj \
+	$(INTDIR)/LangMalteseModel.obj \
+	$(INTDIR)/LangNorwegianModel.obj \
+	$(INTDIR)/LangPolishModel.obj \
+	$(INTDIR)/LangPortugueseModel.obj \
+	$(INTDIR)/LangRomanianModel.obj \
+	$(INTDIR)/LangRussianModel.obj \
+	$(INTDIR)/LangSerbianModel.obj \
+	$(INTDIR)/LangSlovakModel.obj \
+	$(INTDIR)/LangSloveneModel.obj \
+	$(INTDIR)/LangSwedishModel.obj \
+	$(INTDIR)/LangUkrainianModel.obj \
+	$(INTDIR)/nsJohabProber.obj \
 	$(INTDIR)/LangArabicModel.obj \
 	$(INTDIR)/LangFrenchModel.obj
 
@@ -353,15 +449,6 @@ $(INTDIR)/impl.obj :  $(SOURCE)  $(INTDIR)
 SOURCE=.\src\JpCntx.cpp
 
 $(INTDIR)/JpCntx.obj :  $(SOURCE)  $(INTDIR)
-   $(CPP) $(CPP_PROJ)  $(SOURCE) 
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\src\LangCyrillicModel.cpp
-
-$(INTDIR)/LangCyrillicModel.obj :  $(SOURCE)  $(INTDIR)
    $(CPP) $(CPP_PROJ)  $(SOURCE) 
 
 # End Source File
@@ -578,6 +665,231 @@ $(INTDIR)/LangGermanModel.obj :  $(SOURCE)  $(INTDIR)
 SOURCE=.\src\LangVietnameseModel.cpp
 
 $(INTDIR)/LangVietnameseModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangBelarusianModel.cpp
+
+$(INTDIR)/LangBelarusianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangCatalanModel.cpp
+
+$(INTDIR)/LangCatalanModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangCroatianModel.cpp
+
+$(INTDIR)/LangCroatianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangCzechModel.cpp
+
+$(INTDIR)/LangCzechModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangEnglishModel.cpp
+
+$(INTDIR)/LangEnglishModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangEstonianModel.cpp
+
+$(INTDIR)/LangEstonianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangFinnishModel.cpp
+
+$(INTDIR)/LangFinnishModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangGeorgianModel.cpp
+
+$(INTDIR)/LangGeorgianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangIrishModel.cpp
+
+$(INTDIR)/LangIrishModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangItalianModel.cpp
+
+$(INTDIR)/LangItalianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangLatvianModel.cpp
+
+$(INTDIR)/LangLatvianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangLithuanianModel.cpp
+
+$(INTDIR)/LangLithuanianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangMacedonianModel.cpp
+
+$(INTDIR)/LangMacedonianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangMalteseModel.cpp
+
+$(INTDIR)/LangMalteseModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangNorwegianModel.cpp
+
+$(INTDIR)/LangNorwegianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangPolishModel.cpp
+
+$(INTDIR)/LangPolishModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangPortugueseModel.cpp
+
+$(INTDIR)/LangPortugueseModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangRomanianModel.cpp
+
+$(INTDIR)/LangRomanianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangRussianModel.cpp
+
+$(INTDIR)/LangRussianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangSerbianModel.cpp
+
+$(INTDIR)/LangSerbianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangSlovakModel.cpp
+
+$(INTDIR)/LangSlovakModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangSloveneModel.cpp
+
+$(INTDIR)/LangSloveneModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangSwedishModel.cpp
+
+$(INTDIR)/LangSwedishModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\LangUkrainianModel.cpp
+
+$(INTDIR)/LangUkrainianModel.obj :  $(SOURCE)  $(INTDIR)
+   $(CPP) $(CPP_PROJ)  $(SOURCE) 
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\src\nsJohabProber.cpp
+
+$(INTDIR)/nsJohabProber.obj :  $(SOURCE)  $(INTDIR)
    $(CPP) $(CPP_PROJ)  $(SOURCE) 
 
 # End Source File

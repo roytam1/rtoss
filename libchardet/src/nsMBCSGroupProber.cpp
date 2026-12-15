@@ -51,6 +51,7 @@ const char *ProberName[] =
   "EUC-KR",
   "Big5",
   "EUC-TW",
+  "Johab"
 };
 
 #endif
@@ -68,7 +69,10 @@ nsMBCSGroupProber::nsMBCSGroupProber(PRUint32 aLanguageFilter)
   if (aLanguageFilter & NS_FILTER_CHINESE_SIMPLIFIED)
     mProbers[3] = new nsGB18030Prober(aLanguageFilter == NS_FILTER_CHINESE_SIMPLIFIED);
   if (aLanguageFilter & NS_FILTER_KOREAN)
+  {
     mProbers[4] = new nsEUCKRProber(aLanguageFilter == NS_FILTER_KOREAN);
+    mProbers[7] = new nsJohabProber(aLanguageFilter == NS_FILTER_KOREAN);
+  }
   if (aLanguageFilter & NS_FILTER_CHINESE_TRADITIONAL) 
   {
     mProbers[5] = new nsBig5Prober(aLanguageFilter == NS_FILTER_CHINESE_TRADITIONAL);
@@ -117,9 +121,12 @@ void  nsMBCSGroupProber::Reset(void)
 
 nsProbingState nsMBCSGroupProber::HandleData(const char* aBuf, PRUint32 aLen)
 {
-  nsProbingState st;
+  nsProbingState st = eDetecting;
   PRUint32 start = 0;
   PRUint32 keepNext = mKeepNext;
+
+  if (mState == eFoundIt || mState == eNotMe || aLen == 0)
+    return mState;
 
   //do filtering to reduce load to probers
   for (PRUint32 pos = 0; pos < aLen; ++pos)
@@ -134,16 +141,26 @@ nsProbingState nsMBCSGroupProber::HandleData(const char* aBuf, PRUint32 aLen)
     {
       if (--keepNext == 0)
       {
+        PRUint32 sequenceLength = pos + 1 - start;
         for (PRUint32 i = 0; i < NUM_OF_PROBERS; i++)
         {
           if (!mIsActive[i])
             continue;
-          st = mProbers[i]->HandleData(aBuf + start, pos + 1 - start);
+          st = mProbers[i]->HandleData(aBuf + start, sequenceLength);
           if (st == eFoundIt)
           {
             mBestGuess = i;
             mState = eFoundIt;
             return mState;
+          }
+          else if (st == eNotMe)
+          {
+            mIsActive[i] = PR_FALSE;
+            if (--mActiveNum == 0)
+            {
+              mState = eNotMe;
+              return mState;
+            }
           }
         }
       }
@@ -151,16 +168,26 @@ nsProbingState nsMBCSGroupProber::HandleData(const char* aBuf, PRUint32 aLen)
   }
 
   if (keepNext) {
+    PRUint32 sequenceLength = aLen - start;
     for (PRUint32 i = 0; i < NUM_OF_PROBERS; i++)
     {
       if (!mIsActive[i])
         continue;
-      st = mProbers[i]->HandleData(aBuf + start, aLen - start);
+      st = mProbers[i]->HandleData(aBuf + start, sequenceLength);
       if (st == eFoundIt)
       {
         mBestGuess = i;
         mState = eFoundIt;
         return mState;
+      }
+      else if (st == eNotMe)
+      {
+        mIsActive[i] = PR_FALSE;
+        if (--mActiveNum == 0)
+        {
+          mState = eNotMe;
+          return mState;
+        }
       }
     }
   }
@@ -172,7 +199,7 @@ nsProbingState nsMBCSGroupProber::HandleData(const char* aBuf, PRUint32 aLen)
 float nsMBCSGroupProber::GetConfidence(void)
 {
   PRUint32 i;
-  float bestConf = 0.0, cf;
+  volatile float bestConf = 0.0f, cf;
 
   switch (mState)
   {
@@ -183,10 +210,19 @@ float nsMBCSGroupProber::GetConfidence(void)
   default:
     for (i = 0; i < NUM_OF_PROBERS; i++)
     {
-      if (!mIsActive[i])
+      if (!mIsActive[i] || !mProbers[i])
+        continue;
+      if (mProbers[i]->GetState() == eNotMe)
         continue;
       cf = mProbers[i]->GetConfidence();
-      if (bestConf < cf)
+      /* Saturated distribution confidence from a very small number of
+       * multibyte characters is weak evidence; do not let it override
+       * a clearly detected single-byte encoding. */
+      if (i == 3 && mProbers[0]->GetState() == eNotMe && cf >= 0.7f &&
+          ((nsGB18030Prober*)mProbers[3])->GetTotalChars() >= 10)
+        cf = SHORTCUT_THRESHOLD;
+
+      if (cf > bestConf + 1e-5f)
       {
         bestConf = cf;
         mBestGuess = i;
