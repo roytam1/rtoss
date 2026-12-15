@@ -57,6 +57,15 @@ nsUniversalDetector::nsUniversalDetector(PRUint32 aLanguageFilter)
 
   mStart = PR_TRUE;
   mStartLen = 0;
+  mEBCDICDBCSInDbcs = PR_FALSE;
+  mEBCDICDBCSPending = PR_FALSE;
+  mEBCDICDBCSSO = 0;
+  mEBCDICDBCSSI = 0;
+  mEBCDICDBCSPairs = 0;
+  mEBCDICDBCSInvalidPairs = 0;
+  mEBCDICDBCSHighDbcs = 0;
+  mEBCDICDBCSSBCS = 0;
+  mEBCDICDBCSSBCSValid = 0;
   mDetectedCharset = nsnull;
   mDetectedConfidence = 0.0;
   mDetectedIsBOM = 0;
@@ -88,6 +97,15 @@ nsUniversalDetector::Reset()
 
   mStart = PR_TRUE;
   mStartLen = 0;
+  mEBCDICDBCSInDbcs = PR_FALSE;
+  mEBCDICDBCSPending = PR_FALSE;
+  mEBCDICDBCSSO = 0;
+  mEBCDICDBCSSI = 0;
+  mEBCDICDBCSPairs = 0;
+  mEBCDICDBCSInvalidPairs = 0;
+  mEBCDICDBCSHighDbcs = 0;
+  mEBCDICDBCSSBCS = 0;
+  mEBCDICDBCSSBCSValid = 0;
   mDetectedCharset = nsnull;
   mDetectedConfidence = 0.0;
   mDetectedIsBOM = 0;
@@ -220,6 +238,64 @@ void nsUniversalDetector::CheckBOM(const char* aBuf, PRUint32 aLen)
     }
 }
 
+void nsUniversalDetector::HandleEBCDICDBCSByte(unsigned char c)
+{
+  if (c == 0x0E) {                       // SO: enter EBCDIC DBCS mode
+    ++mEBCDICDBCSSO;
+    mEBCDICDBCSInDbcs = PR_TRUE;
+    mEBCDICDBCSPending = PR_FALSE;
+    return;
+  }
+  if (c == 0x0F) {                       // SI: leave EBCDIC DBCS mode
+    ++mEBCDICDBCSSI;
+    mEBCDICDBCSInDbcs = PR_FALSE;
+    mEBCDICDBCSPending = PR_FALSE;
+    return;
+  }
+
+  if (mEBCDICDBCSInDbcs)
+  {
+    if (mEBCDICDBCSPending)
+    {
+      if (c >= 0x41 && c <= 0xFE) {
+        ++mEBCDICDBCSPairs;
+        if (c >= 0x80)
+          ++mEBCDICDBCSHighDbcs;
+      } else {
+        ++mEBCDICDBCSInvalidPairs;
+      }
+      mEBCDICDBCSPending = PR_FALSE;
+    }
+    else
+    {
+      if (c >= 0x41 && c <= 0xFE) {
+        mEBCDICDBCSPending = PR_TRUE;
+        if (c >= 0x80)
+          ++mEBCDICDBCSHighDbcs;
+      } else {
+        ++mEBCDICDBCSInvalidPairs;
+      }
+    }
+  }
+  else
+  {
+    ++mEBCDICDBCSSBCS;
+    if ((c >= 0x40 && c <= 0xFF) || c == '\t' || c == '\n' || c == '\r')
+      ++mEBCDICDBCSSBCSValid;
+  }
+}
+
+PRBool nsUniversalDetector::EBCDICDBCSLooksLikely(void)
+{
+  if (mEBCDICDBCSSO < 8 || mEBCDICDBCSSI < 8 || mEBCDICDBCSPairs < 16 || mEBCDICDBCSHighDbcs < 8)
+    return PR_FALSE;
+  if (mEBCDICDBCSInvalidPairs > (mEBCDICDBCSPairs >> 3))
+    return PR_FALSE;
+  if (mEBCDICDBCSSBCS && (mEBCDICDBCSSBCSValid * 5) < (mEBCDICDBCSSBCS * 4))
+    return PR_FALSE;
+  return PR_TRUE;
+}
+
 nsresult nsUniversalDetector::HandleData(const char* aBuf, PRUint32 aLen)
 {
   if (mDone || aLen == 0)
@@ -265,6 +341,11 @@ nsresult nsUniversalDetector::HandleDataInternal(const char* aBuf, PRUint32 aLen
   PRUint32 i;
   for (i = 0; i < aLen; i++)
   {
+    // ISO-2022 escape sequences also use SO/SI; leave those to the
+    // escape-signature prober.
+    if (mInputState != eEscAscii)
+      HandleEBCDICDBCSByte((unsigned char)aBuf[i]);
+
     //other than 0xa0, if every othe character is ascii, the page is ascii
     if (aBuf[i] & '\x80' && aBuf[i] != '\xA0')  //Since many Ascii only page contains NBSP 
     {
@@ -317,6 +398,16 @@ nsresult nsUniversalDetector::HandleDataInternal(const char* aBuf, PRUint32 aLen
       }
       mLastChar = aBuf[i];
     }
+  }
+
+  // The SO/SI structure is shared by IBM930/933/935/937/939. Without
+  // code-page-specific conversion tables, only the family can be reported.
+  if (EBCDICDBCSLooksLikely())
+  {
+    mDetectedCharset = "EBCDIC-DBCS";
+    mDetectedConfidence = (float)0.8;
+    mDone = PR_TRUE;
+    return NS_OK;
   }
 
   nsProbingState st;

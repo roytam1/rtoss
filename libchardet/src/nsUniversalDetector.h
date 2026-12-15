@@ -73,6 +73,8 @@ protected:
    virtual void Reset();
    nsresult HandleDataInternal(const char* aBuf, PRUint32 aLen);
    void CheckBOM(const char* aBuf, PRUint32 aLen);
+   void HandleEBCDICDBCSByte(unsigned char c);
+   PRBool EBCDICDBCSLooksLikely(void);
    nsInputState  mInputState;
    PRBool  mNbspFound;
    PRBool  mDone;
@@ -82,6 +84,15 @@ protected:
    char    mLastChar;
    char    mStartBuf[4];
    PRUint32 mStartLen;
+   PRBool  mEBCDICDBCSInDbcs;
+   PRBool  mEBCDICDBCSPending;
+   PRUint32 mEBCDICDBCSSO;
+   PRUint32 mEBCDICDBCSSI;
+   PRUint32 mEBCDICDBCSPairs;
+   PRUint32 mEBCDICDBCSInvalidPairs;
+   PRUint32 mEBCDICDBCSHighDbcs;
+   PRUint32 mEBCDICDBCSSBCS;
+   PRUint32 mEBCDICDBCSSBCSValid;
    const char *  mDetectedCharset;
    float   mDetectedConfidence;
    short   mDetectedIsBOM;
