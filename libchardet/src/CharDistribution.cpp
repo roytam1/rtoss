@@ -65,21 +65,21 @@ float CharDistributionAnalysis::GetConfidence()
 
 EUCTWDistributionAnalysis::EUCTWDistributionAnalysis()
 {
-  mCharToFreqOrder = EUCTWCharToFreqOrder;
+  mCharToFreqOrder = EUCTWFreqMask;
   mTableSize = EUCTW_TABLE_SIZE;
   mTypicalDistributionRatio = EUCTW_TYPICAL_DISTRIBUTION_RATIO;
 }
 
 EUCKRDistributionAnalysis::EUCKRDistributionAnalysis()
 {
-  mCharToFreqOrder = EUCKRCharToFreqOrder;
+  mCharToFreqOrder = EUCKRFreqMask;
   mTableSize = EUCKR_TABLE_SIZE;
   mTypicalDistributionRatio = EUCKR_TYPICAL_DISTRIBUTION_RATIO;
 }
 
 JohabDistributionAnalysis::JohabDistributionAnalysis()
 {
-  mCharToFreqOrder = EUCKRCharToFreqOrder;
+  mCharToFreqOrder = EUCKRFreqMask;
   mTableSize = EUCKR_TABLE_SIZE;
   mTypicalDistributionRatio = EUCKR_TYPICAL_DISTRIBUTION_RATIO;
 }
@@ -97,7 +97,7 @@ PRInt32 JohabDistributionAnalysis::JohabToEUCKR(PRUint8 c1, PRUint8 c2)
 
 GB2312DistributionAnalysis::GB2312DistributionAnalysis()
 {
-  mCharToFreqOrder = GB2312CharToFreqOrder;
+  mCharToFreqOrder = GB2312FreqMask;
   mTableSize = GB2312_TABLE_SIZE;
   mTypicalDistributionRatio = GB2312_TYPICAL_DISTRIBUTION_RATIO;
 }
@@ -105,14 +105,14 @@ GB2312DistributionAnalysis::GB2312DistributionAnalysis()
 
 SJISDistributionAnalysis::SJISDistributionAnalysis()
 {
-  mCharToFreqOrder = JISCharToFreqOrder;
+  mCharToFreqOrder = JISFreqMask;
   mTableSize = JIS_TABLE_SIZE;
   mTypicalDistributionRatio = JIS_TYPICAL_DISTRIBUTION_RATIO;
 }
 
 EUCJPDistributionAnalysis::EUCJPDistributionAnalysis()
 {
-  mCharToFreqOrder = JISCharToFreqOrder;
+  mCharToFreqOrder = JISFreqMask;
   mTableSize = JIS_TABLE_SIZE;
   mTypicalDistributionRatio = JIS_TYPICAL_DISTRIBUTION_RATIO;
 }

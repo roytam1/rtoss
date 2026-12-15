@@ -40,6 +40,11 @@
 #include <stdio.h>
 #include "nsSBCharSetProber.h"
 
+static inline PRUint8 GetSeqCategory(const PRUint8* matrix, PRUint32 index)
+{
+  return (PRUint8)((matrix[index >> 2] >> ((index & 3) * 2)) & 3);
+}
+
 nsProbingState nsSingleByteCharSetProber::HandleData(const char* aBuf, PRUint32 aLen)
 {
   unsigned char order;
@@ -68,9 +73,9 @@ nsProbingState nsSingleByteCharSetProber::HandleData(const char* aBuf, PRUint32 
       {
         mTotalSeqs++;
         if (!mReversed)
-          ++(mSeqCounters[mModel->precedenceMatrix[mLastOrder*mModel->freqCharCount+order]]);
+          ++(mSeqCounters[GetSeqCategory(mModel->precedenceMatrix, (PRUint32)mLastOrder*mModel->freqCharCount+order)]);
         else // reverse the order of the letters in the lookup
-          ++(mSeqCounters[mModel->precedenceMatrix[order*mModel->freqCharCount+mLastOrder]]);
+          ++(mSeqCounters[GetSeqCategory(mModel->precedenceMatrix, (PRUint32)order*mModel->freqCharCount+mLastOrder)]);
       }
       else if (mLastOrder < SYMBOL_CAT_ORDER)
       {

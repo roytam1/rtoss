@@ -65,7 +65,8 @@ public:
       //order is valid
       if ((PRUint32)order < mTableSize)
       {
-        if (512 > mCharToFreqOrder[order])
+        PRUint32 bit = (PRUint32)order & 7;
+        if (mCharToFreqOrder[(PRUint32)order >> 3] & (1 << bit))
           mFreqChars++;
       }
     }
@@ -108,7 +109,7 @@ protected:
   PRUint32 mDataThreshold;
 
   //Mapping table to get frequency order from char order (get from GetOrder())
-  const PRInt16  *mCharToFreqOrder;
+  const PRUint8 *mCharToFreqOrder;
 
   //Size of above table
   PRUint32 mTableSize;
