@@ -1947,7 +1947,7 @@ int TextFileR::chardetAutoDetection( const uchar* ptr, ulong siz )
 
 // functions for detecting BOM-less UTF-16/32
 bool TextFileR::IsNonUnicodeRange(qbyte u)
-{ // Unicode 14.0 based
+{ // Unicode 18.0 based
 			return
 					//	U+0000..U+007F	Basic Latin
 					//	U+0080..U+00FF	Latin-1 Supplement
@@ -2137,9 +2137,10 @@ bool TextFileR::IsNonUnicodeRange(qbyte u)
 					//	U+10500..U+1052F	Elbasan
 					//	U+10530..U+1056F	Caucasian Albanian
 					//	U+10570..U+105BF	Vithkuqi
-					(0x0105C0 <= u && u < 0x010600) ||
+					//	U+105C0..U+105FF	Todhri
 					//	U+10600..U+1077F	Linear A
 					//	U+10780..U+107BF	Latin Extended-F
+					(0x0107C0 <= u && u < 0x010800) ||
 					//	U+10800..U+1083F	Cypriot Syllabary
 					//	U+10840..U+1085F	Imperial Aramaic
 					//	U+10860..U+1087F	Palmyrene
@@ -2148,7 +2149,8 @@ bool TextFileR::IsNonUnicodeRange(qbyte u)
 					//	U+108E0..U+108FF	Hatran
 					//	U+10900..U+1091F	Phoenician
 					//	U+10920..U+1093F	Lydian
-					(0x010940 <= u && u < 0x010980) ||
+					//	U+10940..U+1095F	Sidetic
+					(0x010960 <= u && u < 0x010980) ||
 					//	U+10980..U+1099F	Meroitic Hieroglyphs
 					//	U+109A0..U+109FF	Meroitic Cursive
 					//	U+10A00..U+10A5F	Kharoshthi
@@ -2165,10 +2167,11 @@ bool TextFileR::IsNonUnicodeRange(qbyte u)
 					(0x010C50 <= u && u < 0x010C80) ||
 					//	U+10C80..U+10CFF	Old Hungarian
 					//	U+10D00..U+10D3F	Hanifi Rohingya
-					(0x010D40 <= u && u < 0x010E60) ||
+					//	U+10D40..U+10D8F	Garay
+					(0x010D90 <= u && u < 0x010E60) ||
 					//	U+10E60..U+10E7F	Rumi Numeral Symbols
 					//	U+10E80..U+10EBF	Yezidi
-					(0x010EC0 <= u && u < 0x010F00) ||
+					//	U+10EC0..U+10EFF	Arabic Extended-C
 					//	U+10F00..U+10F2F	Old Sogdian
 					//	U+10F30..U+10F6F	Sogdian
 					//	U+10F70..U+10FAF	Old Uyghur
@@ -2186,7 +2189,7 @@ bool TextFileR::IsNonUnicodeRange(qbyte u)
 					//	U+11280..U+112AF	Multani
 					//	U+112B0..U+112FF	Khudawadi
 					//	U+11300..U+1137F	Grantha
-					(0x011380 <= u && u < 0x011400) ||
+					//	U+11380..U+113FF	Tulu-Tigalari
 					//	U+11400..U+1147F	Newa
 					//	U+11480..U+114DF	Tirhuta
 					(0x0114E0 <= u && u < 0x011580) ||
@@ -2194,7 +2197,7 @@ bool TextFileR::IsNonUnicodeRange(qbyte u)
 					//	U+11600..U+1165F	Modi
 					//	U+11660..U+1167F	Mongolian Supplement
 					//	U+11680..U+116CF	Takri
-					(0x0116D0 <= u && u < 0x011700) ||
+					//	U+116D0..U+116FF	Myanmar Extended-C
 					//	U+11700..U+1174F	Ahom
 					(0x011750 <= u && u < 0x011800) ||
 					//	U+11800..U+1184F	Dogra
@@ -2207,35 +2210,47 @@ bool TextFileR::IsNonUnicodeRange(qbyte u)
 					//	U+11A50..U+11AAF	Soyombo
 					//	U+11AB0..U+11ABF	Unified Canadian Aboriginal Syllabics Extended-A
 					//	U+11AC0..U+11AFF	Pau Cin Hau
-					(0x011B00 <= u && u < 0x011C00) ||
+					//	U+11B00..U+11B5F	Devanagari Extended-A
+					//	U+11B60..U+11B7F	Sharada Supplement
+					(0x011B80 <= u && u < 0x011BC0) ||
+					//	U+11BC0..U+11BFF	Sunuwar
 					//	U+11C00..U+11C6F	Bhaiksuki
 					//	U+11C70..U+11CBF	Marchen
 					(0x011CC0 <= u && u < 0x011D00) ||
 					//	U+11D00..U+11D5F	Masaram Gondi
 					//	U+11D60..U+11DAF	Gunjala Gondi
-					(0x011DB0 <= u && u < 0x011EE0) ||
+					//	U+11DB0..U+11DEF	Tolong Siki
+					//	U+11DF0..U+11DFF	Bengali Supplement
+					(0x011E00 <= u && u < 0x011EE0) ||
 					//	U+11EE0..U+11EFF	Makasar
-					(0x011F00 <= u && u < 0x011FB0) ||
+					//	U+11F00..U+11F5F	Kawi
+					(0x011F60 <= u && u < 0x011FB0) ||
 					//	U+11FB0..U+11FBF	Lisu Supplement
 					//	U+11FC0..U+11FFF	Tamil Supplement
 					//	U+12000..U+123FF	Cuneiform
 					//	U+12400..U+1247F	Cuneiform Numbers and Punctuation
 					//	U+12480..U+1254F	Early Dynastic Cuneiform
-					(0x012550 <= u && u < 0x012F90) ||
+					//	U+12550..U+1268F	Archaic Cuneiform Numerals
+					(0x012690 <= u && u < 0x012F90) ||
 					//	U+12F90..U+12FFF	Cypro-Minoan
 					//	U+13000..U+1342F	Egyptian Hieroglyphs
-					//	U+13430..U+1343F	Egyptian Hieroglyph Format Controls
-					(0x013440 <= u && u < 0x014400) ||
+					//	U+13430..U+1345F	Egyptian Hieroglyph Format Controls
+					//	U+13460..U+143FF	Egyptian Hieroglyphs Extended-A
 					//	U+14400..U+1467F	Anatolian Hieroglyphs
-					(0x014680 <= u && u < 0x016800) ||
+					(0x014680 <= u && u < 0x016100) ||
+					//	U+16100..U+1613F	Gurung Khema
+					(0x016140 <= u && u < 0x016800) ||
 					//	U+16800..U+16A3F	Bamum Supplement
 					//	U+16A40..U+16A6F	Mro
 					//	U+16A70..U+16ACF	Tangsa
 					//	U+16AD0..U+16AFF	Bassa Vah
 					//	U+16B00..U+16B8F	Pahawh Hmong
-					(0x016B90 <= u && u < 0x016E40) ||
+					(0x016B90 <= u && u < 0x016D40) ||
+					//	U+16D40..U+16D7F	Kirat Rai
+					(0x016D80 <= u && u < 0x016E40) ||
 					//	U+16E40..U+16E9F	Medefaidrin
-					(0x016EA0 <= u && u < 0x016F00) ||
+					//	U+16EA0..U+16EDF	Beria Erfe
+					(0x016EE0 <= u && u < 0x016F00) ||
 					//	U+16F00..U+16F9F	Miao
 					(0x016FA0 <= u && u < 0x016FE0) ||
 					//	U+16FE0..U+16FFF	Ideographic Symbols and Punctuation
@@ -2243,7 +2258,10 @@ bool TextFileR::IsNonUnicodeRange(qbyte u)
 					//	U+18800..U+18AFF	Tangut Components
 					//	U+18B00..U+18CFF	Khitan Small Script
 					//	U+18D00..U+18D7F	Tangut Supplement
-					(0x018D80 <= u && u < 0x01AFF0) ||
+					//	U+18D80..U+18DFF	Tangut Components Supplement
+					//	U+18E00..U+1919F	Jurchen
+					//	U+191A0..U+191DF	Jurchen Radicals
+					(0x0191E0 <= u && u < 0x01AFF0) ||
 					//	U+1AFF0..U+1AFFF	Kana Extended-B
 					//	U+1B000..U+1B0FF	Kana Supplement
 					//	U+1B100..U+1B12F	Kana Extended-A
@@ -2252,28 +2270,41 @@ bool TextFileR::IsNonUnicodeRange(qbyte u)
 					(0x01B300 <= u && u < 0x01BC00) ||
 					//	U+1BC00..U+1BC9F	Duployan
 					//	U+1BCA0..U+1BCAF	Shorthand Format Controls
-					(0x01BCB0 <= u && u < 0x01CF00) ||
+					(0x01BCB0 <= u && u < 0x01CC00) ||
+					//	U+1CC00..U+1CEBF	Symbols for Legacy Computing Supplement
+					//	U+1CEC0..U+1CEFF	Miscellaneous Symbols Supplement
 					//	U+1CF00..U+1CFCF	Znamenny Musical Notation
 					(0x01CFD0 <= u && u < 0x01D000) ||
 					//	U+1D000..U+1D0FF	Byzantine Musical Symbols
 					//	U+1D100..U+1D1FF	Musical Symbols
 					//	U+1D200..U+1D24F	Ancient Greek Musical Notation
-					(0x01D250 <= u && u < 0x01D2E0) ||
+					//	U+1D250..U+1D28F	Musical Symbols Supplement
+					(0x01D290 <= u && u < 0x01D2C0) ||
+					//	U+1D2C0..U+1D2DF	Kaktovik Numerals
 					//	U+1D2E0..U+1D2FF	Mayan Numerals
 					//	U+1D300..U+1D35F	Tai Xuan Jing Symbols
 					//	U+1D360..U+1D37F	Counting Rod Numerals
 					(0x01D380 <= u && u < 0x01D400) ||
 					//	U+1D400..U+1D7FF	Mathematical Alphanumeric Symbols
 					//	U+1D800..U+1DAAF	Sutton SignWriting
-					(0x01DAB0 <= u && u < 0x01DF00) ||
+					(0x01DAB0 <= u && u < 0x01DB00) ||
+					//	U+1DB00..U+1DBFF	Miscellaneous Symbols and Arrows Extended
+					(0x01DC00 <= u && u < 0x01DF00) ||
 					//	U+1DF00..U+1DFFF	Latin Extended-G
 					//	U+1E000..U+1E02F	Glagolitic Supplement
-					(0x01E030 <= u && u < 0x01E100) ||
+					//	U+1E030..U+1E08F	Cyrillic Extended-D
+					(0x01E090 <= u && u < 0x01E100) ||
 					//	U+1E100..U+1E14F	Nyiakeng Puachue Hmong
 					(0x01E150 <= u && u < 0x01E290) ||
 					//	U+1E290..U+1E2BF	Toto
 					//	U+1E2C0..U+1E2FF	Wancho
-					(0x01E300 <= u && u < 0x01E7E0) ||
+					(0x01E300 <= u && u < 0x01E4D0) ||
+					//	U+1E4D0..U+1E4FF	Nag Mundari
+					(0x01E500 <= u && u < 0x01E5D0) ||
+					//	U+1E5D0..U+1E5FF	Ol Onal
+					(0x01E600 <= u && u < 0x01E6C0) ||
+					//	U+1E6C0..U+1E6FF	Tai Yo
+					(0x01E700 <= u && u < 0x01E7E0) ||
 					//	U+1E7E0..U+1E7FF	Ethiopic Extended-B
 					//	U+1E800..U+1E8DF	Mende Kikakui
 					(0x01E8E0 <= u && u < 0x01E900) ||
@@ -2303,15 +2334,21 @@ bool TextFileR::IsNonUnicodeRange(qbyte u)
 					//	U+1FB00..U+1FBFF	Symbols for Legacy Computing
 					(0x01FC00 <= u && u < 0x020000) ||
 					//	U+20000..U+2A6DF	CJK Unified Ideographs Extension B
+					(0x02A6E0 <= u && u < 0x02A700) ||
 					//	U+2A700..U+2B73F	CJK Unified Ideographs Extension C
 					//	U+2B740..U+2B81F	CJK Unified Ideographs Extension D
 					//	U+2B820..U+2CEAF	CJK Unified Ideographs Extension E
 					//	U+2CEB0..U+2EBEF	CJK Unified Ideographs Extension F
-					(0x02EBF0 <= u && u < 0x02F800) ||
+					//	U+2EBF0..U+2EE5F	CJK Unified Ideographs Extension I
+					(0x02EE60 <= u && u < 0x02F800) ||
 					//	U+2F800..U+2FA1F	CJK Compatibility Ideographs Supplement
 					(0x02FA20 <= u && u < 0x030000) ||
 					//	U+30000..U+3134F	CJK Unified Ideographs Extension G
-					(0x031350 <= u && u < 0x0E0000) ||
+					//	U+31350..U+323AF	CJK Unified Ideographs Extension H
+					//	U+323B0..U+3347F	CJK Unified Ideographs Extension J
+					(0x033480 <= u && u < 0x03D000) ||
+					//	U+3D000..U+3FC3F	Seal
+					(0x03FC40 <= u && u < 0x0E0000) ||
 					//	U+E0000..U+E007F	Tags
 					(0x0E0080 <= u && u < 0x0E0100) ||
 					//	U+E0100..U+E01EF	Variation Selectors Supplement
