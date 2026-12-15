@@ -1905,6 +1905,7 @@ int TextFileR::chardetAutoDetection( const uchar* ptr, ulong siz )
 				STR2CP("ISO-8859-6",ArabicISO)
 				STR2CP("windows-1256",Arabic)
 				STR2CP("windows-1258",Vietnamese)
+				STR2CP("ASCII",::GetACP())
 
 #ifndef NO_GMBXWC
 				// chardet reports EBCDIC DBCS only as a family (the SO/SI
