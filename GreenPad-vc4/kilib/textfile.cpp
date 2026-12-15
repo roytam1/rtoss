@@ -1906,6 +1906,36 @@ int TextFileR::chardetAutoDetection( const uchar* ptr, ulong siz )
 				STR2CP("windows-1256",Arabic)
 				STR2CP("windows-1258",Vietnamese)
 
+#ifndef NO_GMBXWC
+				// chardet reports EBCDIC DBCS only as a family (the SO/SI
+				// structure cannot distinguish IBM930/933/935/937/939).
+				// Use the gmbxwc table matching the system code page.
+				if( 0 == ::lstrcmpA(charset, "EBCDIC-DBCS") )
+				{
+					ulong want;
+					switch( ::GetACP() )
+					{
+					case 932: want = 21939; break; // Japanese Latin-Kanji
+					case 950: want = 21937; break; // Traditional Chinese
+					case 936: want = 21935; break; // Simplified Chinese
+					case 949: want = 21933; break; // Korean
+					default:  want = 21939; break;
+					}
+					ulong gcnt = GmbxwcCount();
+					ulong gi;
+					for( gi=0; gi<gcnt; ++gi )
+					{
+						ulong gcp; const char* gnm;
+						if( GmbxwcTable( gi, &gcp, &gnm ) && gcp == want )
+						{
+							chardet_destroy(pdet);
+							::FreeLibrary(hIL);
+							return GmbxwcIDMin + (int)gi;
+						}
+					}
+				}
+#endif
+
 			}
 		}
 
