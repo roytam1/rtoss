@@ -64,7 +64,12 @@ nsProbingState nsBig5Prober::HandleData(const char* aBuf, PRUint32 aLen)
       /* Wikipedia says: "Big5 does not specify a single-byte component;
        * however, ASCII (or an extension) is used in practice."
        */
-      if ((c >= 0x20 && c <= 0x40) ||
+      if (c == '\t' || c == '\n' || c == '\r')
+      {
+        /* Common text separators are neutral; do not reject otherwise
+         * valid Big5 text just because it contains line breaks. */
+      }
+      else if ((c >= 0x20 && c <= 0x40) ||
           (c >= 0x5C && c <= 0x60) ||
           (c >= 0x7C && c <= 0x7E))
       {
