@@ -64,7 +64,7 @@ int main(int argc, char *argv[])
     unsigned long sec_pa = 0;
     unsigned long sec_prd = 0;
 
-    unsigned int subsysflag, bssflag;
+    unsigned int subsysflag, bssflag, ntmaxflag;
     int dllflag, appctrflag;
     unsigned long subsysver, osver, bin_size, oldchksum, newchksum;
     int subsysver_set, osver_set, hdr_changed, bin_changed;
@@ -76,11 +76,11 @@ int main(int argc, char *argv[])
     //int mm = byteorder_mm();
 
     hdr_pos = ohdr_pos = sect_pos = 0;
-    dllflag = subsysflag = bssflag = appctrflag = subsysver = osver = subsysver_set = osver_set = hdr_changed = bin_changed = oldchksum = newchksum = 0;
+    dllflag = subsysflag = bssflag = ntmaxflag = appctrflag = subsysver = osver = subsysver_set = osver_set = hdr_changed = bin_changed = oldchksum = newchksum = 0;
 
     if (argc < 2) {
         fprintf(stderr,
-            "Missing input file.\n\nUsage: %s <PE-file> [+|-dll] [+|-win] [+|-con] [-bssfix] [+|-appctr] [-osver <number.number>] [-subsysver <number.number>]",argv[0]);
+            "Missing input file.\n\nUsage: %s <PE-file> [+|-dll] [+|-win] [+|-con] [-bssfix] [-ntmax] [+|-appctr] [-osver <number.number>] [-subsysver <number.number>]",argv[0]);
         return 1;
     }
 
@@ -96,6 +96,10 @@ int main(int argc, char *argv[])
 		if(strncmp(argv[i],"-bssfix",7) == 0) {
 			fprintf(stdout, " -> -bssfix set\n");
 			bssflag = 1; continue;
+		}
+		if(strncmp(argv[i],"-ntmax",7) == 0) {
+			fprintf(stdout, " -> -ntmax set\n");
+			ntmaxflag = 1; continue;
 		}
 		if(strncmp(argv[i],"+dll",4) == 0) {
 			fprintf(stdout, " -> +DLL set\n");
@@ -237,25 +241,44 @@ int main(int argc, char *argv[])
 
 	num_sects = *(unsigned short*)(buf+2);
     /* Bittype */
-    /*tmp_us = *(unsigned short*)(buf);
+    tmp_us = *(unsigned short*)(buf);
 
     switch (tmp_us) {
-    case 0x014c: fprintf(stdout, "Machine: x86 (I386)\n"); break;
-    case 0x0166: fprintf(stdout, "Machine: MIPS R4000\n"); break;
-    case 0x0184: fprintf(stdout, "Machine: Alpha AXP\n"); break;
-    case 0x01C4: fprintf(stdout, "Machine: ARM Thumb-2 (NT)\n"); break;
-    case 0x01F0: fprintf(stdout, "Machine: PowerPC\n"); break;
-    case 0x0200: fprintf(stdout, "Machine: IA64 (Intel Itanium)\n"); break;
-    case 0x0284: fprintf(stdout, "Machine: Alpha AXP (64-bit)\n"); break;
-    case 0x8664: fprintf(stdout, "Machine: x64 (AMD64)\n"); break;
-    case 0xAA64: fprintf(stdout, "Machine: ARM64\n"); break;
-    default: fprintf(stderr,
+    case 0x014c: fprintf(stdout, "Machine: x86 (I386) (0x%04x)\n", tmp_us); break;
+    case 0x0162: fprintf(stdout, "Machine: MIPS R3000 (0x%04x)\n", tmp_us); break;
+    case 0x0166: fprintf(stdout, "Machine: MIPS R4000 (0x%04x)\n", tmp_us); break;
+    case 0x0184: fprintf(stdout, "Machine: Alpha AXP (0x%04x)\n", tmp_us); break;
+    case 0x01C4: fprintf(stdout, "Machine: ARM Thumb-2 (NT) (0x%04x)\n", tmp_us); break;
+    case 0x01F0: fprintf(stdout, "Machine: PowerPC (0x%04x)\n", tmp_us); break;
+    case 0x0200: fprintf(stdout, "Machine: IA64 (Intel Itanium) (0x%04x)\n", tmp_us); break;
+    case 0x0284: fprintf(stdout, "Machine: Alpha AXP (64-bit) (0x%04x)\n", tmp_us); break;
+    case 0x8664: fprintf(stdout, "Machine: x64 (AMD64) (0x%04x)\n", tmp_us); break;
+    case 0xAA64: fprintf(stdout, "Machine: ARM64 (0x%04x)\n", tmp_us); break;
+    default: /*fprintf(stderr,
             "Unable to recognize machine type 0x%04x\n",
             tmp_us);
         fclose(fh);
-        return 2;
+        return 2;*/
+        fprintf(stdout, "Machine: 0x%04x\n", tmp_us); break;
     }
-	fprintf(stdout, "SizeOfOptionalHeader = 0x%04X\n", *(unsigned short*)(buf+16));*/
+	//fprintf(stdout, "SizeOfOptionalHeader = 0x%04X\n", *(unsigned short*)(buf+16));
+	if(ntmaxflag) {
+		if(tmp_us == 0x0166) {
+			tmp_us = 0x0162;
+		} else if(tmp_us == 0x0162) {
+			tmp_us = 0x0166;
+		}
+		if(*(unsigned short*)(buf) != tmp_us) {
+			fprintf(stdout, "new Machine = 0x%04X\n", tmp_us);
+			bin_changed = 1;
+			buf[0] = tmp_us & 0xff;
+			buf[1] = (tmp_us >> 8) & 0xff;
+
+			fseek(fh, hdr_pos,SEEK_SET);
+			fwrite(buf, 1, 20, fh);
+			fseek(fh, hdr_pos+20,SEEK_SET);
+		}
+	}
 
 	tmp_us = *(unsigned short*)(buf+18);
 	fprintf(stdout, "Characteristics = 0x%04X\n", tmp_us);
